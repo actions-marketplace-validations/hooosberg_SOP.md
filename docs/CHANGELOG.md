@@ -5,7 +5,7 @@ All notable changes to the `SOP.md` specification and reference tooling will be 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Detailed sanitized field-testing & fuzz-verification reports for each release are tracked in [`ITERATION_LOG.md`](./ITERATION_LOG.md).
 
-## [Unreleased]
+## [0.3.12] - 2026-12-13
 
 ### Added
 - **Stale Active Run Sentinel (`sop_md/core/constants.py`, `sop_md/core/trails.py`, `sop_md/core/engine.py`)**: Extended `check_compaction_hints()` (surfaced by `sop-md smell` / `sop_smell` and `sop-md activate` / `sop_activate`, including catalog text output) to inspect all declared `runs_dirs` for active `run.yaml` checkpoints (`running` / `blocked` / `awaiting_signoff` / `staged_for_signoff`) whose `updated_at` (or `started_at` / folder date prefix) has stayed stale for `>= ACTIVE_RUN_STALE_DAYS` (14 days, configurable via `stale_days`), with PyYAML `date`/`datetime` compatibility, symlink/permission `OSError` guards, and multi-directory label disambiguation—preventing zombie unclosed runs from silently polluting future session resumptions.
