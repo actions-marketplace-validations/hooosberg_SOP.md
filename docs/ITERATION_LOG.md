@@ -6,6 +6,17 @@ This log records sanitized engineering findings, empirical usage observations, d
 
 ---
 
+## `[Unreleased]` (2026-12-13) — Stale Active `run.yaml` Detection in `check_compaction_hints()`
+
+### 1. Empirical Findings
+During multi-workspace truth-freshness audits, active `run.yaml` checkpoints (`running` / `blocked` / `awaiting_signoff` / `staged_for_signoff`) that had been forgotten for weeks continued appearing in `unfinished_runs` without any staleness warning—while `check_compaction_hints()` previously only counted `completed` / `abandoned` runs in the primary `runs_dir`.
+
+### 2. Kernel Upgrades & Verification
+- Added `ACTIVE_RUN_STALE_DAYS = 14` (`sop_md/core/constants.py`) and updated `check_compaction_hints()` (`sop_md/core/trails.py`) plus `cmd_activate` (`sop_md/core/engine.py`, including catalog text output) to scan all declared `runs_dirs` with PyYAML-safe `date`/`datetime` parsing, symlink/permission resilience, configurable `stale_days`, and disambiguated directory labels.
+- **Verification (`tests/test_sop_cli.py`)**: Extended `test_stale_active_run_triggers_compaction_hint` covering JSON `smell`, text `activate --query "*"`, and `datetime`/`date` inputs (**44 unit tests passing**, 1 optional-dependency schema test skipped, `sop-md sanitize` CLEAN).
+
+---
+
 <a id="v0311"></a>
 ## `v0.3.11` (2026-12-12) — Action-Intent `[x]` Guardrail Evaluator (`evaluate_tool_guard`) & Skip-Not-Abort Semantics
 
