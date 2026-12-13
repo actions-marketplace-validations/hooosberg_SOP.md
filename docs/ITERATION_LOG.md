@@ -6,7 +6,8 @@ This log records sanitized engineering findings, empirical usage observations, d
 
 ---
 
-## `[Unreleased]` (2026-12-13) — Stale Active `run.yaml` Detection in `check_compaction_hints()`
+<a id="v0312"></a>
+## `v0.3.12` (2026-12-13) — Stale Active `run.yaml` Detection in `check_compaction_hints()`
 
 ### 1. Empirical Findings
 During multi-workspace truth-freshness audits, active `run.yaml` checkpoints (`running` / `blocked` / `awaiting_signoff` / `staged_for_signoff`) that had been forgotten for weeks continued appearing in `unfinished_runs` without any staleness warning—while `check_compaction_hints()` previously only counted `completed` / `abandoned` runs in the primary `runs_dir`.
