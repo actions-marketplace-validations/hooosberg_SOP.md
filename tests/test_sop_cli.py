@@ -1483,6 +1483,66 @@ class TestV0311ActionIntentToolGuardAndHook(unittest.TestCase):
             self.assertIn("blocked-social", p_block.stderr)
             self.assertIn("do NOT abort", p_block.stderr)
 
+    def test_stale_active_run_triggers_compaction_hint(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "SOP.md").write_text(
+                '---\nsop_version: "0.3"\nid: stale-demo\nkind: master\ntitle: "Stale Run Demo"\ngate: auto\n---\nBody.\n',
+                encoding="utf-8",
+            )
+            (root / "sop-workspace.yaml").write_text(
+                'workspace_version: "0.3"\nname: "stale-ws"\nruns_dir: "runs"\ntrails_file: "trails.log"\n',
+                encoding="utf-8",
+            )
+            (root / "trails.log").write_text("", encoding="utf-8")
+            stale_run = root / "runs" / "2026-11-01_zombie-run"
+            stale_run.mkdir(parents=True, exist_ok=True)
+            (stale_run / "run.yaml").write_text(
+                'run_id: "2026-11-01_zombie-run"\nsop_id: "stale-demo"\nstatus: running\nstage: "step-1"\nupdated_at: "2026-11-01T10:00:00Z"\n',
+                encoding="utf-8",
+            )
+            fresh_run = root / "runs" / "2026-12-12_fresh-run"
+            fresh_run.mkdir(parents=True, exist_ok=True)
+            (fresh_run / "run.yaml").write_text(
+                'run_id: "2026-12-12_fresh-run"\nsop_id: "stale-demo"\nstatus: running\nstage: "step-1"\nupdated_at: "2026-12-12T10:00:00Z"\n',
+                encoding="utf-8",
+            )
+            res = subprocess.run(
+                [sys.executable, "-m", "sop_md", "smell", str(root / "sop-workspace.yaml"), "--today", "2026-12-13", "--json"],
+                cwd=str(REPO_ROOT),
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(res.returncode, 0, res.stderr)
+            payload = json.loads(res.stdout)
+            joined = "\n".join(payload.get("compaction_hints", []))
+            self.assertIn("2026-11-01_zombie-run", joined)
+            self.assertIn("stale for 42d", joined)
+            self.assertNotIn("2026-12-12_fresh-run", joined)
+
+            res_cat = subprocess.run(
+                [sys.executable, "-m", "sop_md", "activate", str(root / "sop-workspace.yaml"), "--query", "*", "--today", "2026-12-13"],
+                cwd=str(REPO_ROOT),
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(res_cat.returncode, 0, res_cat.stderr)
+            self.assertIn("Compaction Hints:", res_cat.stdout)
+            self.assertIn("2026-11-01_zombie-run", res_cat.stdout)
+
+            from sop_md.core.trails import _extract_run_activity_date
+            import datetime as _dt
+            self.assertEqual(
+                _extract_run_activity_date(stale_run / "run.yaml", {"updated_at": _dt.datetime(2026, 11, 1, 10, 0)}),
+                _dt.date(2026, 11, 1),
+            )
+            self.assertEqual(
+                _extract_run_activity_date(stale_run / "run.yaml", {"updated_at": _dt.date(2026, 11, 2)}),
+                _dt.date(2026, 11, 2),
+            )
+
 
 if __name__ == "__main__":
     unittest.main()
