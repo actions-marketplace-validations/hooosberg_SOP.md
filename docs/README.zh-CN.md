@@ -1,10 +1,10 @@
 # SOP.md
 
-[![PyPI](https://img.shields.io/pypi/v/sop-md.svg)](https://pypi.org/project/sop-md/) [![Spec Validation CI](https://github.com/hooosberg/SOP.md/actions/workflows/validate.yml/badge.svg)](https://github.com/hooosberg/SOP.md/actions/workflows/validate.yml) [![GitHub Marketplace](https://img.shields.io/badge/Marketplace-SOP.md%20Validator-blue.svg)](https://github.com/marketplace/actions/sop-md-validator-sanitizer) [![Technical Report](https://img.shields.io/badge/Technical%20Report-v3.1%20(EN%20%7C%20%E4%B8%AD%E6%96%87)-0f766e.svg)](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_CN.md) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24857581.svg)](https://doi.org/10.5281/zenodo.24857581) [![SWH](https://archive.softwareheritage.org/badge/origin/https://github.com/hooosberg/SOP.md/)](https://archive.softwareheritage.org/browse/origin/directory/?origin_url=https://github.com/hooosberg/SOP.md) [![License: MIT](https://img.shields.io/badge/License-MIT-555555.svg)](../LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/sop-md.svg)](https://pypi.org/project/sop-md/) [![Spec Validation CI](https://github.com/hooosberg/SOP.md/actions/workflows/validate.yml/badge.svg)](https://github.com/hooosberg/SOP.md/actions/workflows/validate.yml) [![GitHub Marketplace](https://img.shields.io/badge/Marketplace-SOP.md%20Validator-blue.svg)](https://github.com/marketplace/actions/sop-md-validator-sanitizer) [![Technical Report](https://img.shields.io/badge/Technical%20Report-v3.1%20(EN%20%7C%20%E4%B8%AD%E6%96%87)-0f766e.svg)](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_CN.md) [![Report DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25184179.svg)](https://doi.org/10.5281/zenodo.25184179) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24857581.svg)](https://doi.org/10.5281/zenodo.24857581) [![SWH](https://archive.softwareheritage.org/badge/origin/https://github.com/hooosberg/SOP.md/)](https://archive.softwareheritage.org/browse/origin/directory/?origin_url=https://github.com/hooosberg/SOP.md) [![License: MIT](https://img.shields.io/badge/License-MIT-555555.svg)](../LICENSE)
 
 **面向多步 AI 智能体作业的纯文本工作流契约与有界路由规范**
 
-[**English**](../README.md) · [**简体中文**](./README.zh-CN.md) · [**联合技术报告 (v3.1)**](../paper/SOP_Tedcub_Technical_Report_CN.md)（[网页学术版](https://hooosberg.com/sop/report/?utm_source=sop_md&utm_medium=readme) · [English](../paper/SOP_Tedcub_Technical_Report_EN.md)） · [**技术白皮书**](https://hooosberg.com/sop/?utm_source=sop_md&utm_medium=readme) · [**完整规范 (RFC 2119)**](../SPEC.md) · [**Schemas (`schema/`)**](../schema/) · [**迭代与测试日志**](./ITERATION_LOG.md) · [**变更日志**](./CHANGELOG.md) · [**Agent 索引 (`llms.txt`)**](../llms.txt) · [**配套开源：AgentLimb**](https://agentlimb.com/?utm_source=sop_md&utm_medium=readme) · [**Tedcub**](https://tedcub.hooosberg.com/zh?utm_source=sop_md&utm_medium=readme) · [**NeedleVox**](https://needlevox.hooosberg.com/zh?utm_source=sop_md&utm_medium=readme)
+[**English**](../README.md) · [**简体中文**](./README.zh-CN.md) · [**联合技术报告 (v3.1)**](../paper/SOP_Tedcub_Technical_Report_CN.md)（[网页学术版](https://hooosberg.com/sop/report/?utm_source=sop_md&utm_medium=readme) · [Zenodo 报告 DOI](https://doi.org/10.5281/zenodo.25184179) · [English](../paper/SOP_Tedcub_Technical_Report_EN.md)） · [**技术白皮书**](https://hooosberg.com/sop/?utm_source=sop_md&utm_medium=readme) · [**完整规范 (RFC 2119)**](../SPEC.md) · [**Schemas (`schema/`)**](../schema/) · [**迭代与测试日志**](./ITERATION_LOG.md) · [**变更日志**](./CHANGELOG.md) · [**Agent 索引 (`llms.txt`)**](../llms.txt) · [**配套开源：AgentLimb**](https://agentlimb.com/?utm_source=sop_md&utm_medium=readme) · [**Tedcub**](https://tedcub.hooosberg.com/zh?utm_source=sop_md&utm_medium=readme) · [**NeedleVox**](https://needlevox.hooosberg.com/zh?utm_source=sop_md&utm_medium=readme)
 
 ---
 
@@ -195,8 +195,19 @@ python3 -m unittest discover -s tests -v
   doi          = {10.5281/zenodo.24857581},
   url          = {https://github.com/hooosberg/SOP.md}
 }
+
+@techreport{hooosberg2026soptedcub,
+  author      = {Hooosberg},
+  title       = {Procedural Long-Term Memory Meets Bounded Context Economics: Co-Designing SOP.md and Tedcub (v3.1)},
+  year        = {2026},
+  month       = dec,
+  institution = {Independent Systems Research},
+  publisher   = {Zenodo},
+  doi         = {10.5281/zenodo.25184179},
+  url         = {https://hooosberg.com/sop/report/}
+}
 ```
 
-> **联合技术报告（v3.1）**：[*Procedural Long-Term Memory Meets Bounded Context Economics: Co-Designing `SOP.md` and `Tedcub`*](../paper/SOP_Tedcub_Technical_Report_EN.md)（[中文版](../paper/SOP_Tedcub_Technical_Report_CN.md) · [网页学术版](https://hooosberg.com/sop/report/?utm_source=sop_md&utm_medium=readme) · [`paper/`](../paper/)）。
+> **联合技术报告（v3.1）**：[*Procedural Long-Term Memory Meets Bounded Context Economics: Co-Designing `SOP.md` and `Tedcub`*](../paper/SOP_Tedcub_Technical_Report_EN.md)（[中文版](../paper/SOP_Tedcub_Technical_Report_CN.md) · [网页学术版](https://hooosberg.com/sop/report/?utm_source=sop_md&utm_medium=readme) · [Zenodo DOI: `10.5281/zenodo.25184179`](https://doi.org/10.5281/zenodo.25184179) · [`paper/`](../paper/)）。
 
 本项目全仓采用 **[MIT License](../LICENSE)**（统一覆盖规范文档、JSON Schema、模板、示例、参考 CLI、测试套件、Agent Skill、MCP 桥接、Hooks 与 GitHub Action）。

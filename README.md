@@ -1,10 +1,10 @@
 # SOP.md
 
-[![PyPI](https://img.shields.io/pypi/v/sop-md.svg)](https://pypi.org/project/sop-md/) [![Spec Validation CI](https://github.com/hooosberg/SOP.md/actions/workflows/validate.yml/badge.svg)](https://github.com/hooosberg/SOP.md/actions/workflows/validate.yml) [![GitHub Marketplace](https://img.shields.io/badge/Marketplace-SOP.md%20Validator-blue.svg)](https://github.com/marketplace/actions/sop-md-validator-sanitizer) [![Technical Report](https://img.shields.io/badge/Technical%20Report-v3.1%20(EN%20%7C%20%E4%B8%AD%E6%96%87)-0f766e.svg)](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_EN.md) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24857581.svg)](https://doi.org/10.5281/zenodo.24857581) [![SWH](https://archive.softwareheritage.org/badge/origin/https://github.com/hooosberg/SOP.md/)](https://archive.softwareheritage.org/browse/origin/directory/?origin_url=https://github.com/hooosberg/SOP.md) [![License: MIT](https://img.shields.io/badge/License-MIT-555555.svg)](https://github.com/hooosberg/SOP.md/blob/main/LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/sop-md.svg)](https://pypi.org/project/sop-md/) [![Spec Validation CI](https://github.com/hooosberg/SOP.md/actions/workflows/validate.yml/badge.svg)](https://github.com/hooosberg/SOP.md/actions/workflows/validate.yml) [![GitHub Marketplace](https://img.shields.io/badge/Marketplace-SOP.md%20Validator-blue.svg)](https://github.com/marketplace/actions/sop-md-validator-sanitizer) [![Technical Report](https://img.shields.io/badge/Technical%20Report-v3.1%20(EN%20%7C%20%E4%B8%AD%E6%96%87)-0f766e.svg)](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_EN.md) [![Report DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25184179.svg)](https://doi.org/10.5281/zenodo.25184179) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24857581.svg)](https://doi.org/10.5281/zenodo.24857581) [![SWH](https://archive.softwareheritage.org/badge/origin/https://github.com/hooosberg/SOP.md/)](https://archive.softwareheritage.org/browse/origin/directory/?origin_url=https://github.com/hooosberg/SOP.md) [![License: MIT](https://img.shields.io/badge/License-MIT-555555.svg)](https://github.com/hooosberg/SOP.md/blob/main/LICENSE)
 
 **A Plain-Text Workflow Contract and Bounded Routing Specification for Multi-Step AI Agent Operations**
 
-[**English**](https://github.com/hooosberg/SOP.md/blob/main/README.md) · [**简体中文**](https://github.com/hooosberg/SOP.md/blob/main/docs/README.zh-CN.md) · [**Technical Report (v3.1)**](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_EN.md) ([Web Edition](https://hooosberg.com/sop/report/?utm_source=sop_md&utm_medium=readme) · [中文报告](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_CN.md)) · [**Whitepaper**](https://hooosberg.com/sop/?utm_source=sop_md&utm_medium=readme) · [**Specification (RFC 2119)**](https://github.com/hooosberg/SOP.md/blob/main/SPEC.md) · [**Schemas (`schema/`)**](https://github.com/hooosberg/SOP.md/tree/main/schema) · [**Iteration & Test Log**](https://github.com/hooosberg/SOP.md/blob/main/docs/ITERATION_LOG.md) · [**Changelog**](https://github.com/hooosberg/SOP.md/blob/main/docs/CHANGELOG.md) · [**Agent Index (`llms.txt`)**](https://github.com/hooosberg/SOP.md/blob/main/llms.txt) · [**Related: AgentLimb**](https://agentlimb.com/?utm_source=sop_md&utm_medium=readme) · [**Tedcub**](https://tedcub.hooosberg.com/?utm_source=sop_md&utm_medium=readme) · [**NeedleVox**](https://needlevox.hooosberg.com/?utm_source=sop_md&utm_medium=readme)
+[**English**](https://github.com/hooosberg/SOP.md/blob/main/README.md) · [**简体中文**](https://github.com/hooosberg/SOP.md/blob/main/docs/README.zh-CN.md) · [**Technical Report (v3.1)**](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_EN.md) ([Web Edition](https://hooosberg.com/sop/report/?utm_source=sop_md&utm_medium=readme) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25184179) · [中文报告](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_CN.md)) · [**Whitepaper**](https://hooosberg.com/sop/?utm_source=sop_md&utm_medium=readme) · [**Specification (RFC 2119)**](https://github.com/hooosberg/SOP.md/blob/main/SPEC.md) · [**Schemas (`schema/`)**](https://github.com/hooosberg/SOP.md/tree/main/schema) · [**Iteration & Test Log**](https://github.com/hooosberg/SOP.md/blob/main/docs/ITERATION_LOG.md) · [**Changelog**](https://github.com/hooosberg/SOP.md/blob/main/docs/CHANGELOG.md) · [**Agent Index (`llms.txt`)**](https://github.com/hooosberg/SOP.md/blob/main/llms.txt) · [**Related: AgentLimb**](https://agentlimb.com/?utm_source=sop_md&utm_medium=readme) · [**Tedcub**](https://tedcub.hooosberg.com/?utm_source=sop_md&utm_medium=readme) · [**NeedleVox**](https://needlevox.hooosberg.com/?utm_source=sop_md&utm_medium=readme)
 
 ---
 
@@ -156,7 +156,7 @@ People often ask what a plain-text workflow contract and time-decaying long-term
   </tr>
 </table>
 
-> **Joint Technical Report (v3.1) — Procedural Long-Term Memory Meets Bounded Context Economics**: Read [**Co-Designing `SOP.md` and `Tedcub` (EN)**](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_EN.md) · [**Web Edition**](https://hooosberg.com/sop/report/?utm_source=sop_md&utm_medium=readme) · [**中文完整版 (ZH)**](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_CN.md) · [**Zero-Key Benchmarks (`paper/`)**](https://github.com/hooosberg/SOP.md/tree/main/paper).
+> **Joint Technical Report (v3.1) — Procedural Long-Term Memory Meets Bounded Context Economics**: Read [**Co-Designing `SOP.md` and `Tedcub` (EN)**](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_EN.md) · [**Web Edition**](https://hooosberg.com/sop/report/?utm_source=sop_md&utm_medium=readme) · [**Zenodo Report DOI (`10.5281/zenodo.25184179`)**](https://doi.org/10.5281/zenodo.25184179) · [**中文完整版 (ZH)**](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_CN.md) · [**Zero-Key Benchmarks (`paper/`)**](https://github.com/hooosberg/SOP.md/tree/main/paper).
 
 For browser actions inside SOP steps, pair with [AgentLimb](https://agentlimb.com/?utm_source=sop_md&utm_medium=readme) ([GitHub](https://github.com/hooosberg/AgentLimb), MIT open-source Chrome MCP); for recording crisp Mac walkthroughs and demos, see [LeanTake](https://leantake.hooosberg.com/?utm_source=sop_md&utm_medium=readme) (4.6 MB native screen recorder). Full specification notes and field write-ups live at [hooosberg.com/sop/](https://hooosberg.com/sop/?utm_source=sop_md&utm_medium=readme).
 
@@ -195,9 +195,20 @@ Rather than rewriting this core overview on every code iteration, or claiming ge
   doi          = {10.5281/zenodo.24857581},
   url          = {https://github.com/hooosberg/SOP.md}
 }
+
+@techreport{hooosberg2026soptedcub,
+  author      = {Hooosberg},
+  title       = {Procedural Long-Term Memory Meets Bounded Context Economics: Co-Designing SOP.md and Tedcub (v3.1)},
+  year        = {2026},
+  month       = dec,
+  institution = {Independent Systems Research},
+  publisher   = {Zenodo},
+  doi         = {10.5281/zenodo.25184179},
+  url         = {https://hooosberg.com/sop/report/}
+}
 ```
 
-> **Technical Report (v3.1)**: [*Procedural Long-Term Memory Meets Bounded Context Economics: Co-Designing `SOP.md` and `Tedcub`*](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_EN.md) ([Canonical Web Edition](https://hooosberg.com/sop/report/?utm_source=sop_md&utm_medium=readme) · [`paper/`](https://github.com/hooosberg/SOP.md/tree/main/paper)).
+> **Technical Report (v3.1)**: [*Procedural Long-Term Memory Meets Bounded Context Economics: Co-Designing `SOP.md` and `Tedcub`*](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_EN.md) ([Canonical Web Edition](https://hooosberg.com/sop/report/?utm_source=sop_md&utm_medium=readme) · [Zenodo DOI: `10.5281/zenodo.25184179`](https://doi.org/10.5281/zenodo.25184179) · [`paper/`](https://github.com/hooosberg/SOP.md/tree/main/paper)).
 
 Licensed under the **[MIT License](https://github.com/hooosberg/SOP.md/blob/main/LICENSE)** (covering the specification, JSON Schemas, templates, examples, reference CLI, tests, agent skill, MCP bridge, hooks, and GitHub Action).
 
