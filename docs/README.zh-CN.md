@@ -1,10 +1,10 @@
 # SOP.md
 
-[![PyPI](https://img.shields.io/pypi/v/sop-md.svg)](https://pypi.org/project/sop-md/) [![Spec Validation CI](https://github.com/hooosberg/SOP.md/actions/workflows/validate.yml/badge.svg)](https://github.com/hooosberg/SOP.md/actions/workflows/validate.yml) [![GitHub Marketplace](https://img.shields.io/badge/Marketplace-SOP.md%20Validator-blue.svg)](https://github.com/marketplace/actions/sop-md-validator-sanitizer) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24857581.svg)](https://doi.org/10.5281/zenodo.24857581) [![SWH](https://archive.softwareheritage.org/badge/origin/https://github.com/hooosberg/SOP.md/)](https://archive.softwareheritage.org/browse/origin/directory/?origin_url=https://github.com/hooosberg/SOP.md) [![License: MIT](https://img.shields.io/badge/License-MIT-555555.svg)](../LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/sop-md.svg)](https://pypi.org/project/sop-md/) [![Spec Validation CI](https://github.com/hooosberg/SOP.md/actions/workflows/validate.yml/badge.svg)](https://github.com/hooosberg/SOP.md/actions/workflows/validate.yml) [![GitHub Marketplace](https://img.shields.io/badge/Marketplace-SOP.md%20Validator-blue.svg)](https://github.com/marketplace/actions/sop-md-validator-sanitizer) [![Technical Report](https://img.shields.io/badge/Technical%20Report-v3.1%20(EN%20%7C%20%E4%B8%AD%E6%96%87)-0f766e.svg)](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_CN.md) [![Report DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25184179.svg)](https://doi.org/10.5281/zenodo.25184179) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24857581.svg)](https://doi.org/10.5281/zenodo.24857581) [![SWH](https://archive.softwareheritage.org/badge/origin/https://github.com/hooosberg/SOP.md/)](https://archive.softwareheritage.org/browse/origin/directory/?origin_url=https://github.com/hooosberg/SOP.md) [![License: MIT](https://img.shields.io/badge/License-MIT-555555.svg)](../LICENSE)
 
 **面向多步 AI 智能体作业的纯文本工作流契约与有界路由规范**
 
-[**English**](../README.md) · [**简体中文**](./README.zh-CN.md) · [**技术白皮书**](https://hooosberg.com/sop/?utm_source=sop_md&utm_medium=readme) · [**完整规范 (RFC 2119)**](../SPEC.md) · [**Schemas (`schema/`)**](../schema/) · [**迭代与测试日志**](./ITERATION_LOG.md) · [**变更日志**](./CHANGELOG.md) · [**Agent 索引 (`llms.txt`)**](../llms.txt) · [**配套开源：AgentLimb**](https://agentlimb.com/?utm_source=sop_md&utm_medium=readme) · [**Tedcub**](https://tedcub.hooosberg.com/zh?utm_source=sop_md&utm_medium=readme) · [**NeedleVox**](https://needlevox.hooosberg.com/zh?utm_source=sop_md&utm_medium=readme)
+[**English**](../README.md) · [**简体中文**](./README.zh-CN.md) · [**联合技术报告 (v3.1)**](../paper/SOP_Tedcub_Technical_Report_CN.md)（[网页学术版](https://hooosberg.com/sop/report/?utm_source=sop_md&utm_medium=readme) · [Zenodo 报告 DOI](https://doi.org/10.5281/zenodo.25184179) · [English](../paper/SOP_Tedcub_Technical_Report_EN.md)） · [**技术白皮书**](https://hooosberg.com/sop/?utm_source=sop_md&utm_medium=readme) · [**完整规范 (RFC 2119)**](../SPEC.md) · [**Schemas (`schema/`)**](../schema/) · [**迭代与测试日志**](./ITERATION_LOG.md) · [**变更日志**](./CHANGELOG.md) · [**Agent 索引 (`llms.txt`)**](../llms.txt) · [**配套开源：AgentLimb**](https://agentlimb.com/?utm_source=sop_md&utm_medium=readme) · [**Tedcub**](https://tedcub.hooosberg.com/zh?utm_source=sop_md&utm_medium=readme) · [**NeedleVox**](https://needlevox.hooosberg.com/zh?utm_source=sop_md&utm_medium=readme)
 
 ---
 
@@ -18,7 +18,7 @@
 - 跨天续跑或切换客户端时丢失阶段进度与阻塞原因；
 - 外部端点出现限流、冷却期或永久封禁时，无状态代理要么盲目重试报错端点，要么直接改写静态流程文件污染 Git 历史。
 
-`SOP.md` 用 **三类职责解耦的 Git 原生纯文本文件** 配合一个 **零第三方依赖的 Python 3.8+ 标准库 CLI（`sop-md`）** 收敛这一层问题：
+`SOP.md` 用 **三类职责解耦的 Git 原生纯文本文件** 配合一个 **零第三方依赖的 Python 3.9+ 标准库 CLI（`sop-md`）** 收敛这一层问题：
 
 ```mermaid
 flowchart LR
@@ -102,7 +102,7 @@ uvx sop-md smell [--json]                   # 查看时间衰减后的端点路�
 uvx sop-md trail + mirror-eu "Verified ok"  # 并发安全追加单行 5 符号结果（+ / - / x / ~ / !）
 uvx sop-md backprop . sop://unit --title "经验" --note "踩坑记录"  # 并发安全写入 Field Notes
 uvx sop-md sanitize [--json]                # 提交前轻量泄漏防呆检查（本机个人目录、常见密钥前缀与私人邮箱）
-uvx sop-md mcp                              # 启动零依赖 stdio MCP Server（暴露 sop_activate/smell/trail/backprop/validate_graph）
+uvx sop-md mcp                              # 启动零依赖 stdio MCP Server（暴露 sop_activate/smell/trail/backprop/validate_graph/init_run/update_run 共 7 个工具）
 
 # 本地运行零依赖一致性、MCP 与猴子模糊测试套件（Monkey / Fuzz Test Suite）：
 python3 -m unittest discover -s tests -v
@@ -156,6 +156,8 @@ python3 -m unittest discover -s tests -v
   </tr>
 </table>
 
+> **联合技术报告（v3.1）**：[《当程序性长期记忆遇上有界上下文经济学：`SOP.md` 与 `Tedcub` 的双向协同设计》](../paper/SOP_Tedcub_Technical_Report_CN.md)（[English](../paper/SOP_Tedcub_Technical_Report_EN.md) · [网页学术版](https://hooosberg.com/sop/report/?utm_source=sop_md&utm_medium=readme) · [零密钥复现脚本与矢量图 (`paper/`)](../paper/)）。
+
 需要在流程中驱动真实浏览器操作，可配合开源执行端 [AgentLimb](https://agentlimb.com/?utm_source=sop_md&utm_medium=readme)（[GitHub](https://github.com/hooosberg/AgentLimb)）；Mac 录屏演示工具推荐 [恰录 LeanTake](https://leantake.hooosberg.com/zh?utm_source=sop_md&utm_medium=readme)（4.6 MB 零导出等待）；白皮书与实盘记录见 [hooosberg.com/sop/](https://hooosberg.com/sop/?utm_source=sop_md&utm_medium=readme)，系统课程见 [hooosberg.com/courses/](https://hooosberg.com/courses/?utm_source=sop_md&utm_medium=readme)。
 
 ---
@@ -193,6 +195,19 @@ python3 -m unittest discover -s tests -v
   doi          = {10.5281/zenodo.24857581},
   url          = {https://github.com/hooosberg/SOP.md}
 }
+
+@techreport{hooosberg2026soptedcub,
+  author      = {Hooosberg},
+  title       = {Procedural Long-Term Memory Meets Bounded Context Economics: Co-Designing SOP.md and Tedcub (v3.1)},
+  year        = {2026},
+  month       = dec,
+  institution = {Independent Systems Research},
+  publisher   = {Zenodo},
+  doi         = {10.5281/zenodo.25184179},
+  url         = {https://hooosberg.com/sop/report/}
+}
 ```
+
+> **联合技术报告（v3.1）**：[*Procedural Long-Term Memory Meets Bounded Context Economics: Co-Designing `SOP.md` and `Tedcub`*](../paper/SOP_Tedcub_Technical_Report_EN.md)（[中文版](../paper/SOP_Tedcub_Technical_Report_CN.md) · [网页学术版](https://hooosberg.com/sop/report/?utm_source=sop_md&utm_medium=readme) · [Zenodo DOI: `10.5281/zenodo.25184179`](https://doi.org/10.5281/zenodo.25184179) · [`paper/`](../paper/)）。
 
 本项目全仓采用 **[MIT License](../LICENSE)**（统一覆盖规范文档、JSON Schema、模板、示例、参考 CLI、测试套件、Agent Skill、MCP 桥接、Hooks 与 GitHub Action）。
