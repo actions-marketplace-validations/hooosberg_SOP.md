@@ -156,7 +156,7 @@ People often ask what a plain-text workflow contract and time-decaying long-term
   </tr>
 </table>
 
-> **Joint Technical Report (v3.1) — Procedural Long-Term Memory Meets Bounded Context Economics**: Read [**Co-Designing `SOP.md` and `Tedcub` (EN)**](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_EN.md) · [**Web Edition**](https://hooosberg.com/sop/report/?utm_source=sop_md&utm_medium=readme) · [**中文通俗精简版**](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_CN.md) · [**Zero-Key Benchmarks (`paper/`)**](https://github.com/hooosberg/SOP.md/tree/main/paper).
+> **Joint Technical Report (v3.1) — Procedural Long-Term Memory Meets Bounded Context Economics**: Read [**Co-Designing `SOP.md` and `Tedcub` (EN)**](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_EN.md) · [**Web Edition**](https://hooosberg.com/sop/report/?utm_source=sop_md&utm_medium=readme) · [**中文完整版 (ZH)**](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_CN.md) · [**Zero-Key Benchmarks (`paper/`)**](https://github.com/hooosberg/SOP.md/tree/main/paper).
 
 For browser actions inside SOP steps, pair with [AgentLimb](https://agentlimb.com/?utm_source=sop_md&utm_medium=readme) ([GitHub](https://github.com/hooosberg/AgentLimb), MIT open-source Chrome MCP); for recording crisp Mac walkthroughs and demos, see [LeanTake](https://leantake.hooosberg.com/?utm_source=sop_md&utm_medium=readme) (4.6 MB native screen recorder). Full specification notes and field write-ups live at [hooosberg.com/sop/](https://hooosberg.com/sop/?utm_source=sop_md&utm_medium=readme).
 
