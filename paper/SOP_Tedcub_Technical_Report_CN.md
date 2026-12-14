@@ -151,7 +151,7 @@ $$\text{format: } \texttt{YYYY-MM-DD | <sym> | <target\_id> | <note>}, \qquad W(
 
 **明确建模边界**：本推导针对提示词缓存 TTL 有效期内持续推进的多步活跃突发任务，对**输入 Token 成本**进行建模，并假设每步输出体量与总步数 $N$ 保持不变。由此立即推导出两项架构耦合约束：（a）高倍率输出 Token（通常为输入单价的 4×–8×）必须单独加以限流（例如第 3.3 节中的 200 字结构化群聊回执）；（b）在 $L^*$ 处换段之所以能够兑现理论省流收益，前提是重置后的重新探索步数必须接近零（$\Delta N \approx 0$）——而这恰恰由 `SOP.md` 的外置长期记忆与 Tedcub 的确定性硬锚点接力棒共同保证。
 
-在**完全平坦的按 Token 计价（无 200k 悬崖）**下，跨越 $K$ 步的一个分段内：
+在**完全平坦的按 Token 计价**（无 200k 悬崖）下，跨越 $K$ 步的一个分段内：
 * 第 $0$ 步（冷启动）花费 $\beta(P + g)$。
 * 第 $j \in \{1, \dots, K-1\}$ 步（热步骤）以倍率 $\alpha$ 读取 $(P + j g)$ 缓存，并以倍率 $\beta$ 写入 $g$ 新增 tokens。
 
@@ -159,7 +159,7 @@ $$\text{format: } \texttt{YYYY-MM-DD | <sym> | <target\_id> | <note>}, \qquad W(
 
 $$\bar{c}(K) = \frac{(\beta - \alpha) P}{K} + \alpha P + \left(\beta - \frac{\alpha}{2}\right) g + \frac{\alpha g}{2} K$$
 
-令 $\frac{d\bar{c}}{dK} = 0$，可解得与经典威尔逊**经济订货批量（EOQ）**公式完全同构的闭式最优解：
+令 $\frac{d\bar{c}}{dK} = 0$，可解得与经典威尔逊**经济订货批量 (EOQ)** 公式完全同构的闭式最优解：
 
 $$K^* = \sqrt{\frac{2(\beta - \alpha) P}{\alpha g}}, \qquad L^* = P + g K^* = P + \sqrt{\frac{2(\beta - \alpha)\, g\, P}{\alpha}}$$
 
