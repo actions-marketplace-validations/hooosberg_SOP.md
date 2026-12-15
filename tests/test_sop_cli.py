@@ -1543,6 +1543,110 @@ class TestV0311ActionIntentToolGuardAndHook(unittest.TestCase):
                 _dt.date(2026, 11, 2),
             )
 
+    def test_expired_cooldown_fades_without_incident_misclassification(self) -> None:
+        """Expired `~` cooldowns with no +/-/! activity must land in `regrown` (`faded`), never `active` as `! incident`."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tf = Path(tmp) / "trails.log"
+            tf.write_text(
+                "\n".join(
+                    [
+                        "2026-12-06 | ~ | chan-expired | Staged post; pace 1/day until:2026-12-07",
+                        "2026-12-06 | ~ | chan-active-cd | Active cooldown until:2026-12-20",
+                        "2026-12-06 | ~ | chan-req-gate | Cooldown done until:2026-12-07 req:age>=14d",
+                        "2026-12-05 | ! | chan-incident | Real incident note",
+                        "2026-12-05 | + | chan-pos-then-cd | Published ok",
+                        "2026-12-10 | ~ | chan-pos-then-cd | Pace 4d until:2026-12-14",
+                    ]
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            res = sop_cli.evaluate_trails([tf], dt.date(2026, 12, 16))
+
+            regrown_map = {t: tag for t, _, tag, _ in res["regrown"]}
+            active_map = {t: tag for t, _, tag, _ in res["active"]}
+            cooling_map = {t: tag for t, _, tag, _ in res["cooling"]}
+            check_req_map = {t: tag for t, _, tag, _ in res["check_req"]}
+
+            self.assertIn("chan-expired", regrown_map)
+            self.assertIn("expired cooldown (ended 2026-12-07)", regrown_map["chan-expired"])
+            self.assertNotIn("chan-expired", active_map)
+            self.assertNotIn("chan-expired", cooling_map)
+
+            self.assertIn("chan-active-cd", cooling_map)
+            self.assertIn("chan-req-gate", check_req_map)
+            self.assertIn("chan-incident", active_map)
+            self.assertIn("! incident", active_map["chan-incident"])
+
+            self.assertIn("chan-pos-then-cd", active_map)
+            self.assertIn("cooldown ended 2026-12-14", active_map["chan-pos-then-cd"])
+
+    def test_extra_runs_dirs_observed_by_activate_and_validate_graph(self) -> None:
+        """Declarative `extra_runs_dirs` lets a hub observe and validate child project runs without blind mount scans."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            hub = root / "hub"
+            child_runs = root / "child-proj" / "runs" / "2026-12-15_child-launch"
+            unlisted_runs = root / "unlisted-proj" / "runs" / "2026-12-15_unlisted"
+            hub.mkdir(parents=True)
+            child_runs.mkdir(parents=True)
+            unlisted_runs.mkdir(parents=True)
+
+            (hub / "master.sop.md").write_text(
+                '---\nsop_version: "0.3"\nid: hub-master\nkind: master\ntitle: "Hub Master"\ngate: auto\n---\nBody.\n',
+                encoding="utf-8",
+            )
+            (hub / "sop-workspace.yaml").write_text(
+                "\n".join(
+                    [
+                        'workspace_version: "0.3"',
+                        'name: "hub-extra-runs"',
+                        'runs_dir: "runs"',
+                        'extra_runs_dirs:',
+                        '  - "../child-proj/runs"',
+                        'mounts:',
+                        '  unlisted: "../unlisted-proj"',
+                        'masters:',
+                        '  - "master.sop.md"',
+                    ]
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            (child_runs / "run.yaml").write_text(
+                'run_id: "2026-12-15_child-launch"\nsop_id: "hub-master"\nstatus: running\nstage: "step-2"\nupdated_at: "2026-12-15T10:00:00Z"\n',
+                encoding="utf-8",
+            )
+            (unlisted_runs / "run.yaml").write_text(
+                'run_id: "2026-12-15_unlisted"\nsop_id: "hub-master"\nstatus: running\nstage: "step-1"\nupdated_at: "2026-12-15T10:00:00Z"\n',
+                encoding="utf-8",
+            )
+
+            res_act = subprocess.run(
+                [sys.executable, "-m", "sop_md", "activate", str(hub / "sop-workspace.yaml"), "--query", "*", "--json"],
+                cwd=str(REPO_ROOT),
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(res_act.returncode, 0, res_act.stderr)
+            act_data = json.loads(res_act.stdout)
+            run_ids = [r.get("run_id") for r in act_data.get("unfinished_runs", [])]
+            self.assertIn("2026-12-15_child-launch", run_ids)
+            self.assertNotIn("2026-12-15_unlisted", run_ids)
+
+            res_val = subprocess.run(
+                [sys.executable, "-m", "sop_md", "validate-graph", str(hub / "sop-workspace.yaml"), "--json"],
+                cwd=str(REPO_ROOT),
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(res_val.returncode, 0, res_val.stderr)
+            val_data = json.loads(res_val.stdout)
+            self.assertTrue(val_data["ok"])
+            self.assertEqual(val_data["counts"]["runs_checked"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

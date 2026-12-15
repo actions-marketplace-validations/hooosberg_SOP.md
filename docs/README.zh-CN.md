@@ -4,7 +4,7 @@
 
 **面向多步 AI 智能体作业的纯文本工作流契约与有界路由规范**
 
-[**English**](../README.md) · [**简体中文**](./README.zh-CN.md) · [**联合技术报告 (v3.1)**](../paper/SOP_Tedcub_Technical_Report_CN.md)（[网页学术版](https://hooosberg.com/sop/report/?utm_source=sop_md&utm_medium=readme) · [Zenodo 报告 DOI](https://doi.org/10.5281/zenodo.25184179) · [English](../paper/SOP_Tedcub_Technical_Report_EN.md)） · [**技术白皮书**](https://hooosberg.com/sop/?utm_source=sop_md&utm_medium=readme) · [**完整规范 (RFC 2119)**](../SPEC.md) · [**Schemas (`schema/`)**](../schema/) · [**迭代与测试日志**](./ITERATION_LOG.md) · [**变更日志**](./CHANGELOG.md) · [**Agent 索引 (`llms.txt`)**](../llms.txt) · [**配套开源：AgentLimb**](https://agentlimb.com/?utm_source=sop_md&utm_medium=readme) · [**Tedcub**](https://tedcub.hooosberg.com/zh?utm_source=sop_md&utm_medium=readme) · [**NeedleVox**](https://needlevox.hooosberg.com/zh?utm_source=sop_md&utm_medium=readme)
+[**English**](../README.md) · [**简体中文**](./README.zh-CN.md) · [**联合技术报告 (v3.1)**](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_CN.md)（[网页学术版](https://hooosberg.com/sop/report/?utm_source=sop_md&utm_medium=readme) · [Zenodo 报告 DOI](https://doi.org/10.5281/zenodo.25184179) · [English](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_EN.md)） · [**技术白皮书**](https://hooosberg.com/sop/?utm_source=sop_md&utm_medium=readme) · [**完整规范 (RFC 2119)**](../SPEC.md) · [**Schemas (`schema/`)**](../schema/) · [**迭代与测试日志**](./ITERATION_LOG.md) · [**变更日志**](./CHANGELOG.md) · [**Agent 索引 (`llms.txt`)**](../llms.txt) · [**配套开源：AgentLimb**](https://agentlimb.com/?utm_source=sop_md&utm_medium=readme) · [**Tedcub**](https://tedcub.hooosberg.com/zh?utm_source=sop_md&utm_medium=readme) · [**NeedleVox**](https://needlevox.hooosberg.com/zh?utm_source=sop_md&utm_medium=readme)
 
 ---
 
@@ -112,7 +112,7 @@ python3 -m unittest discover -s tests -v
 - **Claude Code Hooks**：开箱即用的 `PreToolUse` 确定性拦截模板见 [`integrations/claude-code/`](../integrations/claude-code/)（消费 `sop-md smell --json` 自动拦截 `x` 硬抑制目标）。
 - **GitHub Actions**：
 ```yaml
-- uses: hooosberg/SOP.md@v0.3.12
+- uses: hooosberg/SOP.md@v0.3.13
   with:
     path: "."
     workspace: "sop-workspace.yaml" # 可选
@@ -156,7 +156,7 @@ python3 -m unittest discover -s tests -v
   </tr>
 </table>
 
-> **联合技术报告（v3.1）**：[《当程序性长期记忆遇上有界上下文经济学：`SOP.md` 与 `Tedcub` 的双向协同设计》](../paper/SOP_Tedcub_Technical_Report_CN.md)（[English](../paper/SOP_Tedcub_Technical_Report_EN.md) · [网页学术版](https://hooosberg.com/sop/report/?utm_source=sop_md&utm_medium=readme) · [零密钥复现脚本与矢量图 (`paper/`)](../paper/)）。
+> **联合技术报告（v3.1）**：[《当程序性长期记忆遇上有界上下文经济学：`SOP.md` 与 `Tedcub` 的双向协同设计》](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_CN.md)（[English](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_EN.md) · [网页学术版](https://hooosberg.com/sop/report/?utm_source=sop_md&utm_medium=readme) · [零密钥复现脚本与矢量图 (`paper/`)](https://github.com/hooosberg/SOP.md/tree/main/paper)）。
 
 需要在流程中驱动真实浏览器操作，可配合开源执行端 [AgentLimb](https://agentlimb.com/?utm_source=sop_md&utm_medium=readme)（[GitHub](https://github.com/hooosberg/AgentLimb)）；Mac 录屏演示工具推荐 [恰录 LeanTake](https://leantake.hooosberg.com/zh?utm_source=sop_md&utm_medium=readme)（4.6 MB 零导出等待）；白皮书与实盘记录见 [hooosberg.com/sop/](https://hooosberg.com/sop/?utm_source=sop_md&utm_medium=readme)，系统课程见 [hooosberg.com/courses/](https://hooosberg.com/courses/?utm_source=sop_md&utm_medium=readme)。
 
@@ -168,6 +168,7 @@ python3 -m unittest discover -s tests -v
 
 | 版本标签 | 实测 / 测试暴露的核心问题 | 内核改进与验证结果 |
 | :--- | :--- | :--- |
+| [**`v0.3.13`**](./ITERATION_LOG.md#v0313) | 多项目协同中枢实盘遥测暴露过期 `[~]` 冷却条目（`until:YYYY-MM-DD < today`）落入 `active` 活跃桶并被误标为 `!` 事件日志；且中枢缺少声明式跨子项目 `runs/` 观测能力，`validate-graph` 也未校验额外运行目录 | 升级 `evaluate_trails()`（`sop_md/core/trails.py`）将独立的过期冷却自然淡出至 `regrown`（`faded`）同时无损保留原始审计日志；在 `sop-workspace.yaml` 新增声明式 `extra_runs_dirs`（`workspace.py`、`validator.py`、`schema/sop-workspace.schema.json`）并纳入图校验（**46 项单测全绿**，`sanitize` CLEAN） |
 | [**`v0.3.12`**](./ITERATION_LOG.md#v0312) | 多工作区真值保鲜审计暴露长期未关闭的活跃 `run.yaml` 检查点（`running` / `blocked` / `awaiting_signoff` / `staged_for_signoff`）在 `unfinished_runs` 中滞留数周却无过期提示，`check_compaction_hints()` 原先仅统计主 `runs_dir` 下的已完结运行 | 在 `sop_md/core/constants.py` 新增 `ACTIVE_RUN_STALE_DAYS = 14`，升级 `check_compaction_hints()`（`trails.py`）与 `cmd_activate`（`engine.py`，含 catalog 文本输出）跨全部 `runs_dirs` 扫描僵尸活跃运行，兼容 PyYAML `date`/`datetime`、符号链接/权限 `OSError` 保护及多目录标签消歧（**44 项单测全绿**，`sanitize` CLEAN） |
 | [**`v0.3.11`**](./ITERATION_LOG.md#v0311) | 桌面宿主实盘轨迹与自迭代排错暴露两项 `[x]` 硬抑制根因缺陷：① 对 `tool_input` 全串裸词匹配误伤本地代码搜索、记忆/SOP MCP 查询、内联单测字面量与合法网站表单操作；② 单项 `[x]` 拦截缺少“只跳过单项、不中止整轮”的契约语义，导致外部 CLI 宿主误杀整轮多步任务 | 在内核 `sop_md/core/trails.py` 新增零依赖意图判定函数 `evaluate_tool_guard()`（引号感知分段 Shell 解析、显式 URL 域名匹配、内部只读工具放行、路径型 `[x]` 严防、`action: "skip_target_only"`、`abort_run: false`）；同步升级官方 `integrations/claude-code/check_routing_gate.py`、`SPEC.md` 第 8.3 节、`SKILL.md` 与 MCP 指令；新增意图边界与真实 Hook 子进程单测（**43 项单测全绿**，`sanitize` CLEAN） |
 | [**`v0.3.10`**](./ITERATION_LOG.md#v0310) | 多轮智能体压测暴露通用开发/文件类短句高频误触发 Master SOP（泛词与中文二元分词碰撞），以及 MCP/CLI 缺少 `run.yaml` 原子初始化与进度更新写回闭环 | 升级 `score_master_intent()`（短语凝聚度 + 英文词边界 + 中英双语泛词过滤 + 最低激活阈值 `MIN_ACTIVATE_SCORE=3`）；新增 `init-run` / `update-run` CLI 命令与 `sop_init_run` / `sop_update_run` MCP 工具（扩展至 7 个工具）；`.gitignore` 隔离宿主层 `/hot-context.yaml`（**40 项单测全绿**，`sanitize` CLEAN） |
@@ -208,6 +209,6 @@ python3 -m unittest discover -s tests -v
 }
 ```
 
-> **联合技术报告（v3.1）**：[*Procedural Long-Term Memory Meets Bounded Context Economics: Co-Designing `SOP.md` and `Tedcub`*](../paper/SOP_Tedcub_Technical_Report_EN.md)（[中文版](../paper/SOP_Tedcub_Technical_Report_CN.md) · [网页学术版](https://hooosberg.com/sop/report/?utm_source=sop_md&utm_medium=readme) · [Zenodo DOI: `10.5281/zenodo.25184179`](https://doi.org/10.5281/zenodo.25184179) · [`paper/`](../paper/)）。
+> **联合技术报告（v3.1）**：[*Procedural Long-Term Memory Meets Bounded Context Economics: Co-Designing `SOP.md` and `Tedcub`*](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_EN.md)（[中文版](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_CN.md) · [网页学术版](https://hooosberg.com/sop/report/?utm_source=sop_md&utm_medium=readme) · [Zenodo DOI: `10.5281/zenodo.25184179`](https://doi.org/10.5281/zenodo.25184179) · [`paper/`](https://github.com/hooosberg/SOP.md/tree/main/paper)）。
 
 本项目全仓采用 **[MIT License](../LICENSE)**（统一覆盖规范文档、JSON Schema、模板、示例、参考 CLI、测试套件、Agent Skill、MCP 桥接、Hooks 与 GitHub Action）。

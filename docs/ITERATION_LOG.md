@@ -6,6 +6,21 @@ This log records sanitized engineering findings, empirical usage observations, d
 
 ---
 
+<a id="v0313"></a>
+## `v0.3.13` (2026-12-16) — Expired Cooldown Fading & Declarative `extra_runs_dirs`
+
+### 1. Empirical Findings
+Live telemetry audits on multi-project hubs surfaced two structural defects:
+1. **Expired `[~]` Cooldown Misclassification**: Targets with only a time-bounded `[~] ... until:YYYY-MM-DD` entry fell through `last_activity is None` after expiry and were emitted in the `active` routing bucket mislabeled as `neutral (! incident log — check note)`, inflating active routing summaries with stale pace notes.
+2. **Hub-Spoke `runs/` Visibility & `validate-graph` Gap**: Because child project workspaces `extend` the hub (never the reverse), hubs had no declarative way to observe child `runs/` directories without blind disk scans, and `validate-graph` only checked the primary `runs_dir` rather than all declared `runs_dirs`.
+
+### 2. Kernel Upgrades & Verification
+- Updated `evaluate_trails()` (`sop_md/core/trails.py`) to separate genuine `!` incident logs from expired/unbounded `~` cooldowns, transitioning standalone expired cooldowns cleanly into `regrown` (`faded`) while preserving strict single-bucket partition invariants across 300-case property fuzzing.
+- Added optional `extra_runs_dirs` support to `load_workspace()` (`sop_md/core/workspace.py`) and `schema/sop-workspace.schema.json`, and aligned `validate-graph` (`sop_md/core/validator.py`) to inspect all declared `runs_dirs` with deduplication.
+- **Verification (`tests/test_sop_cli.py`)**: Added `test_expired_cooldown_fades_without_incident_misclassification` and `test_extra_runs_dirs_observed_by_activate_and_validate_graph` (**46 unit tests passing**, 1 optional-dependency schema test skipped, `sop-md sanitize` CLEAN).
+
+---
+
 <a id="v0312"></a>
 ## `v0.3.12` (2026-12-13) — Stale Active `run.yaml` Detection in `check_compaction_hints()`
 
