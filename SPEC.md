@@ -1,6 +1,6 @@
 # `SOP.md` Specification (v0.3)
 
-- **Version**: `0.3.12`
+- **Version**: `0.3.13`
 - **Status**: Draft / Living Standard
 - **Originated by**: Hooosberg ([@hooosberg](https://hooosberg.com))
 - **DOI**: `10.5281/zenodo.24857581` (CERN Zenodo Concept DOI — resolves to latest release)

@@ -61,6 +61,16 @@
     "runs_dir": {
       "type": "string",
       "default": "runs"
+    },
+    "extra_runs_dirs": {
+      "description": "Optional additional declared runs/ directories (e.g. child project runs observed by a hub) inspected by activate, smell compaction hints, and validate-graph without blind mount scanning.",
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      ]
     }
   },
   "additionalProperties": true

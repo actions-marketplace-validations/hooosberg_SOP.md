@@ -5,6 +5,14 @@ All notable changes to the `SOP.md` specification and reference tooling will be 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Detailed sanitized field-testing & fuzz-verification reports for each release are tracked in [`ITERATION_LOG.md`](./ITERATION_LOG.md).
 
+## [0.3.13] - 2026-12-16
+
+### Fixed
+- **Expired Cooldown Classification (`sop_md/core/trails.py`)**: Stopped expired `[~]` cooldown entries (with `until:YYYY-MM-DD < today` and no `+`/`-`/`!` history) from falling through into the `active` bucket mislabeled as `neutral (! incident log — check note)`. Expired standalone cooldowns now cleanly transition into `regrown` (`faded`: `expired cooldown (ended YYYY-MM-DD)`), preserving full audit history in `trails.log` while eliminating stale cooldown noise from active routing summaries; targets with prior `+` activity and a subsequent expired cooldown clearly report `active trail (cooldown ended YYYY-MM-DD)`.
+
+### Added
+- **Declarative Hub Multi-Directory Run Discovery (`sop_md/core/workspace.py`, `sop_md/core/validator.py`, `schema/sop-workspace.schema.json`)**: Added optional `extra_runs_dirs` to `sop-workspace.yaml` so hub workspaces can explicitly declare child project `runs/` directories without blind mount scanning, and aligned `validate-graph` to validate hot `run.yaml` checkpoints across all declared `runs_dirs` (deduplicated, skipping `archive/`).
+
 ## [0.3.12] - 2026-12-13
 
 ### Added
