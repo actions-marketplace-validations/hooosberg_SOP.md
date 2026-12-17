@@ -4,7 +4,7 @@
 
 **面向多步 AI 智能体作业的纯文本工作流契约与有界路由规范**
 
-[**English**](../README.md) · [**简体中文**](./README.zh-CN.md) · [**联合技术报告 (v3.1)**](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_CN.md)（[网页学术版](https://hooosberg.com/sop/report/?utm_source=sop_md&utm_medium=readme) · [Zenodo 报告 DOI](https://doi.org/10.5281/zenodo.25184179) · [English](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_EN.md)） · [**技术白皮书**](https://hooosberg.com/sop/?utm_source=sop_md&utm_medium=readme) · [**完整规范 (RFC 2119)**](../SPEC.md) · [**Schemas (`schema/`)**](../schema/) · [**迭代与测试日志**](./ITERATION_LOG.md) · [**变更日志**](./CHANGELOG.md) · [**Agent 索引 (`llms.txt`)**](../llms.txt) · [**配套开源：AgentLimb**](https://agentlimb.com/?utm_source=sop_md&utm_medium=readme) · [**Tedcub**](https://tedcub.hooosberg.com/zh?utm_source=sop_md&utm_medium=readme) · [**NeedleVox**](https://needlevox.hooosberg.com/zh?utm_source=sop_md&utm_medium=readme)
+[**English**](../README.md) · [**简体中文**](./README.zh-CN.md) · [**联合技术报告 (v3.1)**](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_CN.md)（[网页学术版](https://hooosberg.com/sop/report/?utm_source=sop_md&utm_medium=readme) · [Zenodo 报告 DOI](https://doi.org/10.5281/zenodo.25184179) · [English](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_EN.md)） · [**技术白皮书**](https://hooosberg.com/sop/?utm_source=sop_md&utm_medium=readme) · [**完整规范 (RFC 2119)**](../SPEC.md) · [**Schemas (`schema/`)**](../schema/) · [**迭代与测试日志**](./ITERATION_LOG.md) · [**变更日志**](./CHANGELOG.md) · [**Agent 索引 (`llms.txt`)**](../llms.txt) · [**生态矩阵：Tedcub**](https://github.com/hooosberg/tedcub) · [**Tedcub Robot**](https://github.com/hooosberg/tedcub-robot) · [**AgentLimb**](https://github.com/hooosberg/AgentLimb) · [**NeedleVox**](https://needlevox.hooosberg.com/zh?utm_source=sop_md&utm_medium=readme)
 
 ---
 
@@ -112,7 +112,7 @@ python3 -m unittest discover -s tests -v
 - **Claude Code Hooks**：开箱即用的 `PreToolUse` 确定性拦截模板见 [`integrations/claude-code/`](../integrations/claude-code/)（消费 `sop-md smell --json` 自动拦截 `x` 硬抑制目标）。
 - **GitHub Actions**：
 ```yaml
-- uses: hooosberg/SOP.md@v0.3.13
+- uses: hooosberg/SOP.md@v0.3.14
   with:
     path: "."
     workspace: "sop-workspace.yaml" # 可选
@@ -127,36 +127,71 @@ python3 -m unittest discover -s tests -v
 
 - **提示词软引导 vs. 确定性硬门禁**：通过 `SKILL.md` + `AGENTS.md` 按需触发可让日常普通问答保持零额外开销，**但提示词引导属于非确定性软约束**；团队与生产门禁应在 **GitHub Actions**、**Git pre-commit 钩子**或客户端生命周期 Hooks 中确定性执行 `validate`、`validate-graph` 与 `sanitize`。
 - **项目阶段与受限 YAML 子集**：本项目目前是由单一作者维护的早期演进草案与单一 Python 3.9+ 标准库参考包（[`sop_md/`](../sop_md/)：`core/` 内核 + `cli.py` 与 `mcp.py` 入口）。为保持零外部依赖，CLI 内置缩进式 YAML 子集解析器（不支持完整 YAML 1.2 锚点或任意深层嵌套）；需要严格 Schema 校验时请配合 `check-jsonschema` 使用 [`schema/`](../schema/)。
-- **信任边界与轻量防呆定位**：`trails.log` 假设运行于受 Git 审查的本地工作区，写入永久 `x` 硬否决须经 `human_signoff` 确认，防范外部不可信网页提示词注入投毒；`sop-md sanitize` 是防顺手提交本机路径/私人邮箱的轻量卫生检查，不能替代 `gitleaks` 或 `trufflehog`。
+- **信任边界与 6 层抗投毒治理**：`trails.log` 假设运行于受 Git 审查的本地工作区，写入永久 `x` 硬否决须经 `human_signoff` 确认。自 `v0.3.14` 起，纯标准库模块 `sop_md/core/governance.py` 在 `trail` 与 `backprop` 写入前确定性执行 6 层抗记忆投毒校验（拦截空内容、提示词注入/绕过护栏指令、凭据与本机个人路径、未过检/安灯态的虚假 `[+]` 写入、无解法失败语义误标 `[+]` 以及静默覆写生效 `[x]` 硬抑制）；`sop-md sanitize` 定位为提交前轻量防呆检查，不能替代 `gitleaks` 或 `trufflehog`。
 
 ---
 
-## 理论落地实战：基于 SOP.md 打造的原生应用
+## 理论落地实战与具身真物理实证反馈
 
-很多人会问：`SOP.md` 这套纯文本工作流契约与时间衰减长期记忆理论，真跑进日常软件里是什么样子？为了亲手验证这套架构哲学，作者基于同一套长期记忆范式打造了**两款真实高频使用的原生应用**，点击下方图标直达对应项目：
+很多人会问：`SOP.md` 这套纯文本工作流契约与时间衰减长期记忆，真放到复杂真实系统里跑起来是什么效果？目前这套范式已跨越**桌面协作 OS、真物理 MuJoCo 具身机器人工作台与原生离线语音工具**三个真实项目接受压力验证：
 
 <table>
   <tr>
-    <td width="50%" align="center" valign="top">
-      <a href="https://tedcub.hooosberg.com/zh?utm_source=sop_md&utm_medium=readme">
-        <img src="https://raw.githubusercontent.com/hooosberg/tedcub/main/docs/assets/tedcub-icon.png" alt="Tedcub 图标" width="72" height="72" />
+    <td width="33%" align="center" valign="top">
+      <a href="https://github.com/hooosberg/tedcub">
+        <img src="https://raw.githubusercontent.com/hooosberg/tedcub/main/docs/assets/tedcub-icon.png" alt="Tedcub 图标" width="68" height="68" />
       </a><br />
-      <strong><a href="https://tedcub.hooosberg.com/zh?utm_source=sop_md&utm_medium=readme">Tedcub</a></strong> · <a href="https://github.com/hooosberg/tedcub">GitHub</a><br />
-      <sub>开源本地优先桌面聊天操作系统</sub><br /><br />
-      <sub><code>SOP.md</code> 协议的旗舰桌面实战案例。把稀疏工作流激活、<code>trails.log</code> 避坑路由、无损分段长期记忆与本地权限闸门做成微信般顺手的多智能体工作台，10 秒零配置对接已有 AI。</sub>
+      <strong><a href="https://github.com/hooosberg/tedcub">Tedcub</a></strong> · <a href="https://tedcub.hooosberg.com/zh?utm_source=sop_md&utm_medium=readme">官网</a><br />
+      <sub>开源本地优先桌面聊天操作系统（MIT）</sub><br /><br />
+      <sub><code>SOP.md</code> 旗舰桌面参考实例：稀疏工作流激活、<code>trails.log</code> 避坑路由、无损分段长期记忆与按房权限闸门。</sub>
     </td>
-    <td width="50%" align="center" valign="top">
+    <td width="34%" align="center" valign="top">
+      <a href="https://github.com/hooosberg/tedcub-robot">
+        <img src="https://raw.githubusercontent.com/hooosberg/tedcub-robot/main/docs/assets/tedcub-robot-icon.png" alt="Tedcub Robot 图标" width="68" height="68" />
+      </a><br />
+      <strong><a href="https://github.com/hooosberg/tedcub-robot">Tedcub Robot</a></strong> · <a href="https://hooosberg.com/apps/tedcub-robot/?utm_source=sop_md&utm_medium=readme">产品页</a><br />
+      <sub>真物理 MuJoCo 具身实验工作台（Apache-2.0）</sub><br /><br />
+      <sub>将零训练 <code>SOP.md</code> 长期记忆落入 4 形态真物理仿真，带盲盒感知、1mm 严格物理裁判与 6 层抗记忆投毒门禁。</sub>
+    </td>
+    <td width="33%" align="center" valign="top">
       <a href="https://needlevox.hooosberg.com/zh?utm_source=sop_md&utm_medium=readme">
-        <img src="https://raw.githubusercontent.com/hooosberg/NeedleVox-App/main/assets/app-icon.png" alt="轻声说 NeedleVox 图标" width="72" height="72" />
+        <img src="https://raw.githubusercontent.com/hooosberg/NeedleVox-App/main/assets/app-icon.png" alt="轻声说 NeedleVox 图标" width="68" height="68" />
       </a><br />
       <strong><a href="https://needlevox.hooosberg.com/zh?utm_source=sop_md&utm_medium=readme">轻声说 NeedleVox</a></strong> · <a href="https://github.com/hooosberg/NeedleVox-App">GitHub</a><br />
       <sub>4.7 MB 原生离线 Mac 语音输入工具</sub><br /><br />
-      <sub>将 <code>SOP.md</code> 的纯文本外置状态与黏菌时间衰减长期记忆落地到语音编程场景。不塞 2 GB 本地大模型，只用三库分离明文语料 + 热/温/冷衰减评分 + 外部 AI 按需进化，常驻内存仅 ~20 MB。</sub>
+      <sub>将 <code>SOP.md</code> 的纯文本外置状态与时间衰减记忆落地到语音编程，三库明文语料 + 外部 AI 进化，常驻内存 ~20 MB。</sub>
     </td>
   </tr>
 </table>
 
-> **联合技术报告（v3.1）**：[《当程序性长期记忆遇上有界上下文经济学：`SOP.md` 与 `Tedcub` 的双向协同设计》](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_CN.md)（[English](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_EN.md) · [网页学术版](https://hooosberg.com/sop/report/?utm_source=sop_md&utm_medium=readme) · [零密钥复现脚本与矢量图 (`paper/`)](https://github.com/hooosberg/SOP.md/tree/main/paper)）。
+### 最新实验数据反馈：具身真物理压力测试（[Tedcub Robot `v0.8.1`](https://github.com/hooosberg/tedcub-robot)）
+
+与纯文本 Demo 不同，杂乱物理空间中的具身操作是对程序性长期记忆最苛刻的试金石：**MuJoCo 3.3+** 严格执行指垫接触摩擦、车轮打滑与车体碰撞（零瞬移、零磁吸、零穿透），AI 处于严格盲盒态（无法读取仿真 Ground Truth XML），最终成败由独立 **1mm 严格物理裁判**一票判定。以下数据 1:1 校准自 [`hooosberg/tedcub-robot`](https://github.com/hooosberg/tedcub-robot/blob/main/docs/TECHNICAL_REPORT.md) 归档的原始 JSON 日志：
+
+#### 1. 未知杂乱家庭卧室实盘 A/B 评测（`home_bedroom` + `noisy_home` 噪声，5 未知随机种子）
+
+| 实验配置（`scout_lift_arm`，5 未知种子） | 严格通过率 | 平均步数 | 碰撞 / 轮 | 掉落 / 轮 | 工具失败率 | 输入 Token *(完赛均值)* | 估算成本 / 轮 *(完赛均值)* |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Cold（无 `SOP.md`）** — CLI 基线 | 60.0% (3/5) | 24.8 | 1.00 | 0.60 | 34.68% | 78,763 *(4/5)* | $0.0553 *(4/5)* |
+| **Warm（`+SOP.md`）** — CLI 基线 | **100.0% (5/5)** | **9.6**（`-61.3%`） | **0.00**（`-100%`） | **0.20**（`-66.7%`） | **4.17%**（`-88.0%`） | **47,237**（`-40.0%`，*5/5*） | **$0.0264**（`-52.3%`，*5/5*） |
+| **Warm（`+SOP.md`）** — 原生 `Gemini Robotics-ER` | 80.0% (4/5) | 19.8 *（通过均 14.25）* | **0.00** | **0.00** | 6.06% | 有效缓存命中 80.9% *(4/5)* | $0.0338 *(4/5)* |
+
+> *统计口径与效度边界*：通过率、步数、碰撞、掉落与工具失败率严格计入全部 5 个未知种子（`seed=0..4`）；由于 Cold 组 `seed=1` 与 Native ER 组 `seed=0` 触及 240s 会话超时未输出最终用量回执，输入 Token 与按 Google Gemini 公开价目折算成本（Input `$0.30/1M`、Cache Read `$0.03/1M`、Output+Thinking `$2.50/1M`）按有效完赛轮次统计（`4/5` vs `5/5`）。在较基础的 M1 `workbench + lab_room`（10 轮）中，Cold 与 Warm 均达 `100.0% (10/10)`，但启用 `SOP.md` 仍将工具失败率从 `11.76%` 压低至 `4.55%`（`-61.3%`）。
+
+#### 2. 零 LLM 成本三赛道本地可复现微基准（`Tedcub Robot Bench`，本地约 43 秒跑完）
+
+| 赛道 | 对标研究范式 | 实测指标（可通过 `scripts/benchmark_tedcub_robot.py` 本地一键复现） |
+| :--- | :--- | :--- |
+| **Track 1 · 长程规划三组消融**（10 任务 × 3） | EmbodiedBench | `裸原语 Bare Primitive` **`0.0%` (0/10)**（工具失败率 `52.38%`） → `仅上位机网关` **`20.0%` (2/10)** → **`网关 + SOP.md` `70.0%` (7/10)**（工具失败率 `16.98%`，`0` 碰撞） |
+| **Track 2 · 外力扰动与恢复**（6 场景） | LIBERO-Pro / RoboCasa | 脊髓持物/姿态反射检出率 **`100.0%` (6/6)**；撞落自动重抓恢复 `33.3%`（实验室差速车 `2/2` 全恢复，杂乱卧室保持真实物理难度） |
+| **Track 3 · 具身治理与抗记忆投毒**（26 用例） | EmbodiedGovBench / RoboGuardian | 四层故障归因 **`100.0%` (8/8)**；安灯停线 **`P=100% / R=100%` (6/6)**；记忆投毒拦截率 **`100.0%` (8/8)**；合法已验证写入放行 **`100.0%` (4/4)** |
+
+#### 3. 机器人实测如何反向驱动 `SOP.md v0.3.14` 协议演进
+在真物理多步闭环压测中，我们直观捕捉到自更新长期记忆的一类致命风险：一旦 Agent 在未通过校验或触发安灯停线后仍顺手写入虚假 `[+]` 正向记录，或把外部观察中的提示词注入、本机路径与凭据写进 `trails.log`，后续会话便会持续放大错误而非复利进化。正是 `Tedcub Robot` Track-3 的对抗验证结果，直接推动我们将 6 层抗记忆投毒校验抽象为领域无关的零依赖内核模块 **`sop_md/core/governance.py`** 并合入 **`SOP.md v0.3.14`**，让桌面端、CI、浏览器与机器人宿主共享同一套写回免疫防线。
+
+> **配套技术报告**：
+> - **桌面端与有界上下文经济学（`v3.1`）**：[《当程序性长期记忆遇上有界上下文经济学：`SOP.md` 与 `Tedcub` 的双向协同设计》](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_CN.md)（[English](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_EN.md) · [网页学术版](https://hooosberg.com/sop/report/?utm_source=sop_md&utm_medium=readme) · [Zenodo 报告 DOI (`10.5281/zenodo.25184179`)](https://doi.org/10.5281/zenodo.25184179) · [零密钥复现脚本与矢量图 (`paper/`)](https://github.com/hooosberg/SOP.md/tree/main/paper)）
+> - **具身真物理工程技术报告（`v0.8.1`）**：[**Tedcub Robot 工程技术报告 (MD)**](https://github.com/hooosberg/tedcub-robot/blob/main/docs/TECHNICAL_REPORT.md) · [**独立 PDF**](https://github.com/hooosberg/tedcub-robot/blob/main/docs/Tedcub_Robot_Technical_Report_v0.8.1.pdf) · [**Release v0.8.1（1080p Cold vs Warm 实录视频）**](https://github.com/hooosberg/tedcub-robot/releases/tag/v0.8.1)
 
 需要在流程中驱动真实浏览器操作，可配合开源执行端 [AgentLimb](https://agentlimb.com/?utm_source=sop_md&utm_medium=readme)（[GitHub](https://github.com/hooosberg/AgentLimb)）；Mac 录屏演示工具推荐 [恰录 LeanTake](https://leantake.hooosberg.com/zh?utm_source=sop_md&utm_medium=readme)（4.6 MB 零导出等待）；白皮书与实盘记录见 [hooosberg.com/sop/](https://hooosberg.com/sop/?utm_source=sop_md&utm_medium=readme)，系统课程见 [hooosberg.com/courses/](https://hooosberg.com/courses/?utm_source=sop_md&utm_medium=readme)。
 
@@ -168,6 +203,7 @@ python3 -m unittest discover -s tests -v
 
 | 版本标签 | 实测 / 测试暴露的核心问题 | 内核改进与验证结果 |
 | :--- | :--- | :--- |
+| [**`v0.3.14`**](./ITERATION_LOG.md#v0314) | 具身真物理闭环压测（[Tedcub Robot](https://github.com/hooosberg/tedcub-robot)）在验证严格通过率 `+40 pp` 与步数 `-61.3%` 的同时，暴露出未过检/安灯态误写 `[+]`、泄露密钥/本机路径以及静默覆写 `[x]` 硬抑制导致的记忆投毒风险 | 将 6 层抗记忆投毒写回门禁抽象反哺为纯零依赖内核模块 `sop_md/core/governance.py`（`validate_trail_candidate` / `validate_backprop_candidate` / `scan_text_for_poison`），贯穿接入 `trails.py`、`engine.py`、`cli.py`、`mcp.py` 与 `SPEC.md`（**47 项单测全绿**，`sanitize` CLEAN） |
 | [**`v0.3.13`**](./ITERATION_LOG.md#v0313) | 多项目协同中枢实盘遥测暴露过期 `[~]` 冷却条目（`until:YYYY-MM-DD < today`）落入 `active` 活跃桶并被误标为 `!` 事件日志；且中枢缺少声明式跨子项目 `runs/` 观测能力，`validate-graph` 也未校验额外运行目录 | 升级 `evaluate_trails()`（`sop_md/core/trails.py`）将独立的过期冷却自然淡出至 `regrown`（`faded`）同时无损保留原始审计日志；在 `sop-workspace.yaml` 新增声明式 `extra_runs_dirs`（`workspace.py`、`validator.py`、`schema/sop-workspace.schema.json`）并纳入图校验（**46 项单测全绿**，`sanitize` CLEAN） |
 | [**`v0.3.12`**](./ITERATION_LOG.md#v0312) | 多工作区真值保鲜审计暴露长期未关闭的活跃 `run.yaml` 检查点（`running` / `blocked` / `awaiting_signoff` / `staged_for_signoff`）在 `unfinished_runs` 中滞留数周却无过期提示，`check_compaction_hints()` 原先仅统计主 `runs_dir` 下的已完结运行 | 在 `sop_md/core/constants.py` 新增 `ACTIVE_RUN_STALE_DAYS = 14`，升级 `check_compaction_hints()`（`trails.py`）与 `cmd_activate`（`engine.py`，含 catalog 文本输出）跨全部 `runs_dirs` 扫描僵尸活跃运行，兼容 PyYAML `date`/`datetime`、符号链接/权限 `OSError` 保护及多目录标签消歧（**44 项单测全绿**，`sanitize` CLEAN） |
 | [**`v0.3.11`**](./ITERATION_LOG.md#v0311) | 桌面宿主实盘轨迹与自迭代排错暴露两项 `[x]` 硬抑制根因缺陷：① 对 `tool_input` 全串裸词匹配误伤本地代码搜索、记忆/SOP MCP 查询、内联单测字面量与合法网站表单操作；② 单项 `[x]` 拦截缺少“只跳过单项、不中止整轮”的契约语义，导致外部 CLI 宿主误杀整轮多步任务 | 在内核 `sop_md/core/trails.py` 新增零依赖意图判定函数 `evaluate_tool_guard()`（引号感知分段 Shell 解析、显式 URL 域名匹配、内部只读工具放行、路径型 `[x]` 严防、`action: "skip_target_only"`、`abort_run: false`）；同步升级官方 `integrations/claude-code/check_routing_gate.py`、`SPEC.md` 第 8.3 节、`SKILL.md` 与 MCP 指令；新增意图边界与真实 Hook 子进程单测（**43 项单测全绿**，`sanitize` CLEAN） |

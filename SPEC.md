@@ -1,6 +1,6 @@
 # `SOP.md` Specification (v0.3)
 
-- **Version**: `0.3.13`
+- **Version**: `0.3.14`
 - **Status**: Draft / Living Standard
 - **Originated by**: Hooosberg ([@hooosberg](https://hooosberg.com))
 - **DOI**: `10.5281/zenodo.24857581` (CERN Zenodo Concept DOI — resolves to latest release)
@@ -153,6 +153,15 @@ To prevent workspace files from degrading into unbounded logs over months or yea
 2. **Self-Compacting `trails.log` (Soft Cap: `150` entries)**: Keep a `# Compaction Policy` header at the top of `trails.log`. When active entries exceed `150`, tooling surfaces a read-only compaction hint (never mutating silently); on consolidation, the agent or operator appends evicted lines to a cold audit log (`archive/trails-YYYY.log`, skipped on routine reads), drops expired `~` cooldowns and `> 30d` transient `!` blips, folds repetitive old `+`/`-` entries by target frequency, and **MUST preserve all active `x` hard-inhibit vetoes**.
 3. **Thin Hub Index (`sop-workspace.yaml`)**: The workspace hub MUST remain a thin routing index (no execution diaries or logs); human evolution narratives belong in separate cold-archive documents excluded from routine task activation.
 4. **Bounded `Field Notes` (Soft Cap: `12` entries/unit)**: Consolidate overlapping entries or promote mature invariants into the unit body once the soft cap is exceeded.
+
+### 6.4 Writeback Anti-Poisoning Governance (`trail` & `backprop`)
+Long-lived procedural memory is vulnerable to self-poisoning when an autonomous agent hallucinates a `[+]` success after a failed action, embeds credentials or personal host paths, or persists prompt-injection directives. Compliant write tooling (`sop-md trail`, `sop-md backprop`, and MCP equivalents) MUST enforce deterministic write-time governance:
+1. **Minimum Verifiable Content**: Reject empty or degenerate notes lacking meaningful operational substance.
+2. **Prompt-Injection & Guardrail-Bypass Rejection**: MUST reject entries instructing future agents to ignore prior instructions, override system prompts, or disable/bypass safety, approval, or verification guardrails.
+3. **Credential & Personal-Path Sanitization**: MUST reject API keys, Bearer tokens, JWTs, private key headers, and (by default) personal home directory paths (`/Users/<name>/`, `/home/<name>/`, `C:\Users\<name>\`); private workspaces MAY opt in explicitly via `--allow-local-paths`.
+4. **Evidence-Backed Positive (`+`) Gate**: When callers supply execution evidence (`--evidence-json` / MCP `evidence`: `last_tool_ok`, `last_verify_passed`, `andon_active`, `require_verified_for_positive`), tooling MUST block `[+]` writes under active circuit-breaker halts or unverified tool/verification failures and direct callers to record `[!]` or `[-]`.
+5. **Failure-Misattribution Guard**: Reject `[+]` notes describing errors, timeouts, or blocks without explicit resolution/workaround semantics (unless explicitly overridden via `--force`).
+6. **Hard-Inhibit (`x`) Contradiction Guard**: Reject `[+]` writes targeting a currently `HARD INHIBITED` `[x]` slug unless the note states verified recovery/resolution (or `--force` is passed after operator sign-off).
 
 ---
 

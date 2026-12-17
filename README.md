@@ -4,7 +4,7 @@
 
 **A Plain-Text Workflow Contract and Bounded Routing Specification for Multi-Step AI Agent Operations**
 
-[**English**](https://github.com/hooosberg/SOP.md/blob/main/README.md) · [**简体中文**](https://github.com/hooosberg/SOP.md/blob/main/docs/README.zh-CN.md) · [**Technical Report (v3.1)**](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_EN.md) ([Web Edition](https://hooosberg.com/sop/report/?utm_source=sop_md&utm_medium=readme) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25184179) · [中文报告](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_CN.md)) · [**Whitepaper**](https://hooosberg.com/sop/?utm_source=sop_md&utm_medium=readme) · [**Specification (RFC 2119)**](https://github.com/hooosberg/SOP.md/blob/main/SPEC.md) · [**Schemas (`schema/`)**](https://github.com/hooosberg/SOP.md/tree/main/schema) · [**Iteration & Test Log**](https://github.com/hooosberg/SOP.md/blob/main/docs/ITERATION_LOG.md) · [**Changelog**](https://github.com/hooosberg/SOP.md/blob/main/docs/CHANGELOG.md) · [**Agent Index (`llms.txt`)**](https://github.com/hooosberg/SOP.md/blob/main/llms.txt) · [**Related: AgentLimb**](https://agentlimb.com/?utm_source=sop_md&utm_medium=readme) · [**Tedcub**](https://tedcub.hooosberg.com/?utm_source=sop_md&utm_medium=readme) · [**NeedleVox**](https://needlevox.hooosberg.com/?utm_source=sop_md&utm_medium=readme)
+[**English**](https://github.com/hooosberg/SOP.md/blob/main/README.md) · [**简体中文**](https://github.com/hooosberg/SOP.md/blob/main/docs/README.zh-CN.md) · [**Technical Report (v3.1)**](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_EN.md) ([Web Edition](https://hooosberg.com/sop/report/?utm_source=sop_md&utm_medium=readme) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25184179) · [中文报告](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_CN.md)) · [**Whitepaper**](https://hooosberg.com/sop/?utm_source=sop_md&utm_medium=readme) · [**Specification (RFC 2119)**](https://github.com/hooosberg/SOP.md/blob/main/SPEC.md) · [**Schemas (`schema/`)**](https://github.com/hooosberg/SOP.md/tree/main/schema) · [**Iteration & Test Log**](https://github.com/hooosberg/SOP.md/blob/main/docs/ITERATION_LOG.md) · [**Changelog**](https://github.com/hooosberg/SOP.md/blob/main/docs/CHANGELOG.md) · [**Agent Index (`llms.txt`)**](https://github.com/hooosberg/SOP.md/blob/main/llms.txt) · [**Ecosystem: Tedcub**](https://github.com/hooosberg/tedcub) · [**Tedcub Robot**](https://github.com/hooosberg/tedcub-robot) · [**AgentLimb**](https://github.com/hooosberg/AgentLimb) · [**NeedleVox**](https://needlevox.hooosberg.com/?utm_source=sop_md&utm_medium=readme)
 
 ---
 
@@ -112,7 +112,7 @@ python3 -m unittest discover -s tests -v
 - **Claude Code Hooks**: Ready-to-use deterministic `PreToolUse` hook template in [`integrations/claude-code/`](https://github.com/hooosberg/SOP.md/tree/main/integrations/claude-code) (consumes `sop-md smell --json` to block hard-inhibited `x` targets).
 - **GitHub Actions**:
 ```yaml
-- uses: hooosberg/SOP.md@v0.3.13
+- uses: hooosberg/SOP.md@v0.3.14
   with:
     path: "."
     workspace: "sop-workspace.yaml" # optional
@@ -127,36 +127,71 @@ python3 -m unittest discover -s tests -v
 
 - **Advisory Prompts vs. Deterministic Gates**: `SKILL.md` + `AGENTS.md` triggers keep trivial one-off prompts zero-overhead, **but prompt instructions are non-deterministic**. Enforce critical contract checks (`validate`, `validate-graph`, `sanitize`) deterministically in **GitHub Actions**, **Git pre-commit hooks**, or client lifecycle hooks (e.g., Claude Code hooks).
 - **Project Maturity & YAML Subset**: `SOP.md` is an early living specification draft by a single author with one Python 3.9+ stdlib reference package ([`sop_md/`](https://github.com/hooosberg/SOP.md/tree/main/sop_md): `core/` kernel + `cli.py` & `mcp.py` entrypoints). To keep zero external dependencies, `sop_md` uses an indentation-based YAML subset parser tailored to `SOP.md` structures; pair [`schema/`](https://github.com/hooosberg/SOP.md/tree/main/schema) with standard JSON Schema Draft 2020-12 validators (`check-jsonschema`) when full YAML/Schema conformance is needed.
-- **Trust & Hygiene Boundaries**: `trails.log` assumes a Git-reviewed local workspace; require `human_signoff` before recording `x` vetoes so untrusted external content cannot poison routing state. `sop-md sanitize` is a lightweight pre-commit hygiene check for accidental personal paths/emails/prefixes, not a replacement for `gitleaks` or `trufflehog`.
+- **Trust & Hygiene Boundaries**: `trails.log` assumes a Git-reviewed local workspace; require `human_signoff` before recording `x` vetoes so untrusted external content cannot poison routing state. Since `v0.3.14`, `sop_md/core/governance.py` deterministically applies a 6-layer anti-poisoning gate on `trail` and `backprop` writes (blocking blank entries, prompt-injection/bypass payloads, credentials/local home paths, unverified `[+]` writes after failed/halted runs, failure-word misattributions, and silent `[+]` overrides of active `[x]` vetoes). `sop-md sanitize` is a lightweight pre-commit hygiene check for accidental personal paths/emails/prefixes, not a replacement for `gitleaks` or `trufflehog`.
 
 ---
 
-## Real-World Implementations (Built to Test This Theory)
+## Real-World Implementations & Embodied Empirical Feedback
 
-People often ask what a plain-text workflow contract and time-decaying long-term memory look like beyond paper specifications. To pressure-test the `SOP.md` philosophy in everyday work, the author built **two native apps** directly on this long-term memory paradigm. Click an icon to see the theory running in production:
+To test whether plain-text workflow contracts (`*.sop.md`) and append-only time-decaying routing ledgers (`trails.log`) hold up beyond desktop scripts, the `SOP.md` paradigm has been implemented and stress-tested across **three live open-source/native systems**—spanning a desktop multi-agent OS, a real-physics MuJoCo embodied robot workbench, and a native offline voice tool:
 
 <table>
   <tr>
-    <td width="50%" align="center" valign="top">
-      <a href="https://tedcub.hooosberg.com/?utm_source=sop_md&utm_medium=readme">
-        <img src="https://raw.githubusercontent.com/hooosberg/tedcub/main/docs/assets/tedcub-icon.png" alt="Tedcub" width="72" height="72" />
+    <td width="33%" align="center" valign="top">
+      <a href="https://github.com/hooosberg/tedcub">
+        <img src="https://raw.githubusercontent.com/hooosberg/tedcub/main/docs/assets/tedcub-icon.png" alt="Tedcub" width="68" height="68" />
       </a><br />
-      <strong><a href="https://tedcub.hooosberg.com/?utm_source=sop_md&utm_medium=readme">Tedcub</a></strong> · <a href="https://github.com/hooosberg/tedcub">GitHub</a><br />
-      <sub>Open-Source Local-First Desktop Chat OS</sub><br /><br />
-      <sub>Flagship desktop implementation of <code>SOP.md</code>. Turns sparse workflow activation, <code>trails.log</code> pitfall routing, segmented long-term memory, and explicit human approval gates into a multi-agent chat workbench with 10-second BYO-AI pairing.</sub>
+      <strong><a href="https://github.com/hooosberg/tedcub">Tedcub</a></strong> · <a href="https://tedcub.hooosberg.com/?utm_source=sop_md&utm_medium=readme">Site</a><br />
+      <sub>Local-First Desktop Chat OS (MIT)</sub><br /><br />
+      <sub>Flagship desktop reference app of <code>SOP.md</code>: sparse workflow activation, <code>trails.log</code> pitfall routing, segmented long-term memory, and explicit human approval gates.</sub>
     </td>
-    <td width="50%" align="center" valign="top">
-      <a href="https://needlevox.hooosberg.com/?utm_source=sop_md&utm_medium=readme">
-        <img src="https://raw.githubusercontent.com/hooosberg/NeedleVox-App/main/assets/app-icon.png" alt="NeedleVox" width="72" height="72" />
+    <td width="34%" align="center" valign="top">
+      <a href="https://github.com/hooosberg/tedcub-robot">
+        <img src="https://raw.githubusercontent.com/hooosberg/tedcub-robot/main/docs/assets/tedcub-robot-icon.png" alt="Tedcub Robot" width="68" height="68" />
       </a><br />
-      <strong><a href="https://needlevox.hooosberg.com/?utm_source=sop_md&utm_medium=readme">NeedleVox (轻声说)</a></strong> · <a href="https://github.com/hooosberg/NeedleVox-App">GitHub</a><br />
+      <strong><a href="https://github.com/hooosberg/tedcub-robot">Tedcub Robot</a></strong> · <a href="https://hooosberg.com/en/apps/tedcub-robot/?utm_source=sop_md&utm_medium=readme">Overview</a><br />
+      <sub>Real-Physics MuJoCo Embodied Workbench (Apache-2.0)</sub><br /><br />
+      <sub>Applies zero-training <code>SOP.md</code> memory to 4 robot morphologies in MuJoCo 3.3+ with blind-box perception, 1mm strict verification, and 6-rule anti-poisoning governance.</sub>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <a href="https://needlevox.hooosberg.com/?utm_source=sop_md&utm_medium=readme">
+        <img src="https://raw.githubusercontent.com/hooosberg/NeedleVox-App/main/assets/app-icon.png" alt="NeedleVox" width="68" height="68" />
+      </a><br />
+      <strong><a href="https://needlevox.hooosberg.com/?utm_source=sop_md&utm_medium=readme">NeedleVox</a></strong> · <a href="https://github.com/hooosberg/NeedleVox-App">GitHub</a><br />
       <sub>4.7 MB Native macOS Offline Voice Input</sub><br /><br />
-      <sub>Applies <code>SOP.md</code>'s plain-text state &amp; slime-mold time-decaying memory to voice coding. Replaces 2 GB local LLMs with a Lazy 3-Corpus memory (<code>raw</code> / <code>negative</code> / <code>positive</code>) that decays noise on disk and evolves via your external AI agent (~20 MB RAM).</sub>
+      <sub>Applies <code>SOP.md</code>'s plain-text state &amp; time-decaying memory to voice coding via a Lazy 3-Corpus ledger (<code>raw</code> / <code>negative</code> / <code>positive</code>) using ~20 MB RAM.</sub>
     </td>
   </tr>
 </table>
 
-> **Joint Technical Report (v3.1) — Procedural Long-Term Memory Meets Bounded Context Economics**: Read [**Co-Designing `SOP.md` and `Tedcub` (EN)**](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_EN.md) · [**Web Edition**](https://hooosberg.com/sop/report/?utm_source=sop_md&utm_medium=readme) · [**Zenodo Report DOI (`10.5281/zenodo.25184179`)**](https://doi.org/10.5281/zenodo.25184179) · [**中文完整版 (ZH)**](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_CN.md) · [**Zero-Key Benchmarks (`paper/`)**](https://github.com/hooosberg/SOP.md/tree/main/paper).
+### Latest Experimental Validation: Real-Physics Embodied Robotics ([Tedcub Robot `v0.8.1`](https://github.com/hooosberg/tedcub-robot))
+
+Embodied manipulation in cluttered physical environments is a harsh stress test for procedural memory: unlike text-only demos, **MuJoCo 3.3+** enforces real finger-pad contact friction, wheel slip, chassis collisions, and an independent **1mm strict physical verifier** (zero teleportation, zero magnetic snap, strict blind-box perception with zero access to simulation ground-truth XML). All figures below are calibrated 1:1 to raw JSON logs archived in [`hooosberg/tedcub-robot`](https://github.com/hooosberg/tedcub-robot/blob/main/docs/TECHNICAL_REPORT.md):
+
+#### 1. Live Multi-Seed SOP A/B Evaluation (`home_bedroom`, `noisy_home`, 5 Unseen Procedural Seeds)
+
+| Configuration (`scout_lift_arm`, 5 Unseen Seeds) | Strict Pass Rate | Avg Steps | Collisions / Ep | Drops / Ep | Tool Fail Rate | Input Tokens *(completed)* | Est. Cost / Ep *(completed)* |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Cold (No `SOP.md`)** — CLI Baseline | 60.0% (3/5) | 24.8 | 1.00 | 0.60 | 34.68% | 78,763 *(4/5)* | $0.0553 *(4/5)* |
+| **Warm (`+SOP.md`)** — CLI Baseline | **100.0% (5/5)** | **9.6** (`-61.3%`) | **0.00** (`-100%`) | **0.20** (`-66.7%`) | **4.17%** (`-88.0%`) | **47,237** (`-40.0%`, *5/5*) | **$0.0264** (`-52.3%`, *5/5*) |
+| **Warm (`+SOP.md`)** — Native `Gemini Robotics-ER` | 80.0% (4/5) | 19.8 *(PASS avg 14.25)* | **0.00** | **0.00** | 6.06% | 80.9% cache hit *(4/5)* | $0.0338 *(4/5)* |
+
+> *Measurement & validity boundary*: Pass rate, steps, collisions, drops, and tool failure rate count all 5 unseen seeds (`seed=0..4`). Because Cold `seed=1` and Native ER `seed=0` reached the 240s turn timeout before emitting final usage receipts, token and API-equivalent cost averages (`$0.30/1M` input, `$0.03/1M` cache read, `$2.50/1M` output+thinking) are reported over completed-trace episodes (`4/5` vs `5/5`). On the simpler M1 `workbench + lab_room` baseline (10 episodes), both Cold and Warm achieved `100.0% (10/10)` while `+SOP.md` still reduced tool failures from `11.76% → 4.55%` (`-61.3%`).
+
+#### 2. Offline Zero-LLM-Cost 3-Track Reproducible Micro-Benchmark (`Tedcub Robot Bench`, ~43s Local Run)
+
+| Track | Paradigm Alignment | Measured Result (Reproducible Locally via `scripts/benchmark_tedcub_robot.py`) |
+| :--- | :--- | :--- |
+| **Track 1 · Long-Horizon 3-Way Ablation** (10 Tasks × 3) | EmbodiedBench | `Bare Primitive` **`0.0%` (0/10)** (tool fail `52.38%`) → `Harness Only` **`20.0%` (2/10)** → **`Harness + SOP.md` `70.0%` (7/10)** (tool fail `16.98%`, `0` collisions) |
+| **Track 2 · Physical Perturbation & Recovery** (6 Scenarios) | LIBERO-Pro / RoboCasa | Spinal reflex perturbation detection **`100.0%` (6/6)**; post-knock re-grasp recovery `33.3%` (`2/2` on `lab_room`; cluttered bedroom remains an open physical challenge) |
+| **Track 3 · Governance & Anti-Poisoning** (26 Cases) | EmbodiedGovBench / RoboGuardian | 4-layer fault attribution **`100.0%` (8/8)**; Andon stop **`P=100% / R=100%` (6/6)**; memory poisoning blocked **`100.0%` (8/8)**; verified valid writes passed **`100.0%` (4/4)** |
+
+#### 3. How Robot Field Data Fed Back into `SOP.md v0.3.14`
+Running autonomous multi-step loops under strict physical verification surfaced a concrete failure mode: if an agent records a hallucinated `[+]` success trail after a failed check, embeds credentials/local paths, or echoes prompt-injection payloads from untrusted observations into `trails.log`, subsequent sessions compound errors instead of reliability. Those embodied Track-3 findings were abstracted directly back into the domain-agnostic **`sop_md/core/governance.py`** 6-layer anti-poisoning gate shipped in **`SOP.md v0.3.14`**—protecting desktop, CI, browser, and robotics hosts alike with zero extra dependencies.
+
+> **Joint Technical Reports**:
+> - **Desktop & Bounded Context Economics (`v3.1`)**: [**Co-Designing `SOP.md` and `Tedcub` (EN)**](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_EN.md) · [**Web Edition**](https://hooosberg.com/sop/report/?utm_source=sop_md&utm_medium=readme) · [**Zenodo Report DOI (`10.5281/zenodo.25184179`)**](https://doi.org/10.5281/zenodo.25184179) · [**中文完整版 (ZH)**](https://github.com/hooosberg/SOP.md/blob/main/paper/SOP_Tedcub_Technical_Report_CN.md) · [**Zero-Key Benchmarks (`paper/`)**](https://github.com/hooosberg/SOP.md/tree/main/paper)
+> - **Embodied Real-Physics Report (`v0.8.1`)**: [**Tedcub Robot Technical Report (MD)**](https://github.com/hooosberg/tedcub-robot/blob/main/docs/TECHNICAL_REPORT.md) · [**Standalone PDF**](https://github.com/hooosberg/tedcub-robot/blob/main/docs/Tedcub_Robot_Technical_Report_v0.8.1.pdf) · [**Release v0.8.1 (1080p Cold vs Warm Video)**](https://github.com/hooosberg/tedcub-robot/releases/tag/v0.8.1)
 
 For browser actions inside SOP steps, pair with [AgentLimb](https://agentlimb.com/?utm_source=sop_md&utm_medium=readme) ([GitHub](https://github.com/hooosberg/AgentLimb), MIT open-source Chrome MCP); for recording crisp Mac walkthroughs and demos, see [LeanTake](https://leantake.hooosberg.com/?utm_source=sop_md&utm_medium=readme) (4.6 MB native screen recorder). Full specification notes and field write-ups live at [hooosberg.com/sop/](https://hooosberg.com/sop/?utm_source=sop_md&utm_medium=readme).
 
@@ -168,6 +203,7 @@ Rather than rewriting this core overview on every code iteration, or claiming ge
 
 | Release Tag | Primary Empirical / Testing Finding | Kernel Adjustment & Verification |
 | :--- | :--- | :--- |
+| [**`v0.3.14`**](https://github.com/hooosberg/SOP.md/blob/main/docs/ITERATION_LOG.md#v0314) | Closed-loop real-physics embodied stress tests ([Tedcub Robot](https://github.com/hooosberg/tedcub-robot)) validated `+40 pp` strict pass rate and `-61.3%` step savings while exposing memory-poisoning risks from unverified `[+]` writes after failed/halted runs, secret/path leaks, and silent overrides of `[x]` vetoes | Backported pure zero-dependency 6-layer anti-poisoning write-back governance (`sop_md/core/governance.py`: `validate_trail_candidate`, `validate_backprop_candidate`, `scan_text_for_poison`) across `trails.py`, `engine.py`, `cli.py`, `mcp.py`, and `SPEC.md` (**47 unit tests passing**, `sanitize` CLEAN) |
 | [**`v0.3.13`**](https://github.com/hooosberg/SOP.md/blob/main/docs/ITERATION_LOG.md#v0313) | Live multi-project hub telemetry exposed expired `[~]` cooldowns (`until:YYYY-MM-DD < today`) leaking into the `active` routing bucket mislabeled as `!` incident logs, and no declarative way for hubs to observe child `runs/` directories or validate them via `validate-graph` | Updated `evaluate_trails()` (`sop_md/core/trails.py`) to transition standalone expired cooldowns cleanly into `regrown` (`faded`) while keeping append-only audit history intact; added declarative `extra_runs_dirs` to `sop-workspace.yaml` (`workspace.py`, `validator.py`, `schema/sop-workspace.schema.json`) (**46 unit tests passing**, `sanitize` CLEAN) |
 | [**`v0.3.12`**](https://github.com/hooosberg/SOP.md/blob/main/docs/ITERATION_LOG.md#v0312) | Multi-workspace truth-freshness audits exposed zombie unclosed `run.yaml` checkpoints (`running` / `blocked` / `awaiting_signoff` / `staged_for_signoff`) sitting in `unfinished_runs` for weeks without staleness warnings because `check_compaction_hints()` only checked `completed`/`abandoned` runs in the primary `runs_dir` | Added `ACTIVE_RUN_STALE_DAYS = 14` (`sop_md/core/constants.py`) and extended `check_compaction_hints()` (`trails.py`) + `cmd_activate` (`engine.py`, incl. catalog text output) to inspect all declared `runs_dirs` with PyYAML `date`/`datetime` compatibility, symlink/permission `OSError` guards, and directory-label disambiguation (**44 unit tests passing**, `sanitize` CLEAN) |
 | [**`v0.3.11`**](https://github.com/hooosberg/SOP.md/blob/main/docs/ITERATION_LOG.md#v0311) | Live desktop-host production traces & self-debugging runs exposed two `[x]` guardrail defects: (1) naive substring matching across raw `tool_input` JSON false-blocked local code inspection, history/memory MCP queries, inline unit-test fixture strings, and unrelated site form fills; (2) single-item `[x]` blocks lacked explicit skip-not-abort semantics, causing external CLI hosts to terminate whole multi-step runs | Added zero-dependency action-intent `evaluate_tool_guard()` in `sop_md/core/trails.py` (quote-aware shell segmentation, URL host matching, internal/read-only tool exemptions, path-target protection, `action: "skip_target_only"`, `abort_run: false`); upgraded `integrations/claude-code/check_routing_gate.py`, `SPEC.md` §8.3, `SKILL.md` & MCP instructions; added intent-boundary + live hook subprocess test suite (**43 unit tests passing**, `sanitize` CLEAN) |
