@@ -6,6 +6,19 @@ This log records sanitized engineering findings, empirical usage observations, d
 
 ---
 
+<a id="v0314"></a>
+## `v0.3.14` (2026-12-18) — 6-Layer Anti-Poisoning Write-Back Governance (`governance.py`) & Embodied Empirical Feedback
+
+### 1. Empirical Findings (Driven by Real-Physics Embodied Validation)
+Closed-loop multi-step embodied evaluations in [Tedcub Robot (`v0.8.1`)](https://github.com/hooosberg/tedcub-robot) — running `SOP.md` procedural memory inside a 100% real-physics MuJoCo sandbox with an independent 1mm physical verifier — demonstrated strong cross-session gains (`60.0% → 100.0%` strict pass rate, `-61.3%` steps, `-100%` collisions, `-88.0%` tool fail rate, `-52.3%` API cost across 5 unseen cluttered bedroom seeds; `0.0% → 20.0% → 70.0%` in the 3-way offline ablation) while exposing a critical failure mode in self-updating procedural memory: when an agent hallucinates a `[+]` positive trail or writes an unverified `Field Note` immediately after a failed or halted run (or inadvertently persists local paths, credentials, or prompt-injection payloads), future sessions inherit poisoned experience and degrade rather than compounding reliability.
+
+### 2. Kernel Upgrades & Boundary Discipline
+- **Pure Zero-Dependency Governance Module (`sop_md/core/governance.py`)**: Added 6 deterministic write-back gates (`validate_trail_candidate`, `validate_backprop_candidate`, `scan_text_for_poison`)—blank-content check, prompt-injection/bypass-phrase filter, credential/local-path leak blocker, objective execution-evidence gate for `[+]` claims, failure-word misattribution check on `[+]` notes, and active `[x]` hard-inhibition conflict guard—strictly keeping the protocol layer free of host/chat/UI dependencies.
+- **Unified Write-Back Wiring (`sop_md/core/trails.py`, `engine.py`, `cli.py`, `mcp.py`, `SPEC.md`)**: Wired governance validation into trail appends and `Field Notes` backpropagation with explicit operator-override parameters and normative specification documentation in `SPEC.md`.
+- **Verification (`tests/test_sop_cli.py`)**: Added `test_six_layer_anti_poisoning_gate_for_trail_and_backprop` verifying all 6 write-back layers plus legitimate pass-through and CLI end-to-end enforcement (**47 unit tests passing**, 1 optional-dependency schema test skipped, `sop-md sanitize` CLEAN).
+
+---
+
 <a id="v0313"></a>
 ## `v0.3.13` (2026-12-16) — Expired Cooldown Fading & Declarative `extra_runs_dirs`
 

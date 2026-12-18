@@ -5,6 +5,11 @@ All notable changes to the `SOP.md` specification and reference tooling will be 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Detailed sanitized field-testing & fuzz-verification reports for each release are tracked in [`ITERATION_LOG.md`](./ITERATION_LOG.md).
 
+## [0.3.14] - 2026-12-18
+
+### Added
+- **6-Layer Anti-Poisoning Write-Back Governance (`sop_md/core/governance.py`, `trails.py`, `engine.py`, `cli.py`, `mcp.py`, `SPEC.md`)**: Backported from real-physics embodied agent stress testing ([Tedcub Robot](https://github.com/hooosberg/tedcub-robot)), introducing a zero-dependency 6-layer validation gate (`validate_trail_candidate`, `validate_backprop_candidate`, `scan_text_for_poison`) guarding `trails.log` appends and `Field Notes` backpropagation against: (1) empty/blank entries, (2) prompt-injection or guardrail-bypass instructions, (3) hardcoded credentials, bearer tokens, or private local home-directory paths, (4) unverified `[+]` positive claims lacking objective execution evidence (automatically blocked when verification failed, tool execution failed, or Andon halt is active), (5) failure-word misattribution in `[+]` notes without a documented resolution/workaround, and (6) silent `[+]` overrides of active `[x]` hard-inhibited guardrails unless explicitly overridden by an operator. Exposed uniform CLI/MCP governance options and codified the write-back anti-poisoning contract in `SPEC.md`.
+
 ## [0.3.13] - 2026-12-16
 
 ### Fixed
