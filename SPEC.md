@@ -146,13 +146,17 @@ State evaluation precedence MUST follow: **Hard Inhibit (`x`) > Active Cooldown 
 
 Agents MUST NOT place hard inhibition (`x`) on a shared target unilaterally after a single transient network blip; permanent inhibition SHOULD be confirmed under `human_signoff`.
 
-### 6.3 Bounded Long-Term Growth & Self-Compaction (Hot/Cold Consolidation)
-To prevent workspace files from degrading into unbounded logs over months or years—without introducing heavy compaction daemons—`SOP.md` enforces lightweight **hot/cold boundaries** and **header-declared self-compaction** where bounded signals guide agent consolidation:
+### 6.3 Bounded Long-Term Growth & Dual-Speed Consolidation (Fast Stigmergy × Slow Topology Pruning)
+To prevent workspace files from degrading into unbounded logs or fragmented graphs over months or years—without introducing heavy compaction daemons or per-turn graph mutation—`SOP.md` deliberately decouples evolution into **two speeds (Fast vs. Slow)**:
+
+- **Fast Loop (Runtime · Ant Stigmergy, Zero Structural Overhead)**: Every live turn reads the static workflow graph sparingly (`activate`) and appends single-line target outcomes to `trails.log` (`+ / - / x / ~ / !`) with read-time half-life decay. Routine turns MUST NOT silently rewire Master/Sub DAG edges or rewrite static contracts on every interaction.
+- **Slow Loop (Offline Periodic · Slime-Mold Topology Consolidation, Weekly/Monthly under `human_signoff`)**: Periodically (e.g., weekly or monthly), an operator invokes an AI-assisted offline audit to reshape the static topology and compact hot/cold boundaries cleanly before committing:
 
 1. **Hot vs. Cold `runs/` Isolation**: Keep only unfinished batches (`running`, `blocked`, `awaiting_signoff`, `staged_for_signoff`) directly under `runs/`. Move completed or abandoned batches to `runs/archive/YYYY-QN/`; tooling and agents MUST skip `runs/archive/` during routine auto-resume scans to keep active context bounded.
 2. **Self-Compacting `trails.log` (Soft Cap: `150` entries)**: Keep a `# Compaction Policy` header at the top of `trails.log`. When active entries exceed `150`, tooling surfaces a read-only compaction hint (never mutating silently); on consolidation, the agent or operator appends evicted lines to a cold audit log (`archive/trails-YYYY.log`, skipped on routine reads), drops expired `~` cooldowns and `> 30d` transient `!` blips, folds repetitive old `+`/`-` entries by target frequency, and **MUST preserve all active `x` hard-inhibit vetoes**.
-3. **Thin Hub Index (`sop-workspace.yaml`)**: The workspace hub MUST remain a thin routing index (no execution diaries or logs); human evolution narratives belong in separate cold-archive documents excluded from routine task activation.
-4. **Bounded `Field Notes` (Soft Cap: `12` entries/unit)**: Consolidate overlapping entries or promote mature invariants into the unit body once the soft cap is exceeded.
+3. **Periodic Topology Pruning & Orphan Mounting**: During slow-loop reviews, inspect registered `kind: sub` units with `0` incoming Master `units:` edges (orphans), Masters with prolonged zero activation (dormant branches), and frequently co-used units that warrant a dedicated Master. Propose wiring, merging, or retiring branches under `human_signoff`, then re-run `sop-md validate-graph` to guarantee DAG soundness.
+4. **Thin Hub Index (`sop-workspace.yaml`)**: The workspace hub MUST remain a thin routing index (no execution diaries or logs); human evolution narratives belong in separate cold-archive documents excluded from routine task activation.
+5. **Bounded `Field Notes` (Soft Cap: `12` entries/unit)**: Consolidate overlapping entries or promote mature invariants into the unit body once the soft cap is exceeded.
 
 ### 6.4 Writeback Anti-Poisoning Governance (`trail` & `backprop`)
 Long-lived procedural memory is vulnerable to self-poisoning when an autonomous agent hallucinates a `[+]` success after a failed action, embeds credentials or personal host paths, or persists prompt-injection directives. Compliant write tooling (`sop-md trail`, `sop-md backprop`, and MCP equivalents) MUST enforce deterministic write-time governance:

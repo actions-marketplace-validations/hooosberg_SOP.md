@@ -61,6 +61,11 @@ flowchart LR
 | **`~`** | Cooldown / precondition | `until:YYYY-MM-DD` / `req:<cond>` | Pauses routing until date passes and surfaces `[PRECONDITION GATE]` until `req:` is verified |
 | **`!`** | Transient incident | `0.0` (zero penalty) | Surfaces anti-bot / manual-submission / timeout notices without penalizing base score |
 
+### 2.4 Dual-Speed Evolution: Fast Runtime Trails × Slow Periodic Topology Consolidation
+- Rather than running heavy background daemons or auto-rewiring workflow graphs on every turn (which bloats runtime tokens and risks drifting static contracts), `SOP.md` intentionally separates adaptation into **two speeds**:
+  - **Fast Loop (Runtime · Ant Stigmergy)**: Each turn performs lightweight sparse activation and appends single-line outcomes to `trails.log` with read-time half-life decay—zero structural mutation overhead.
+  - **Slow Loop (Offline Periodic · Slime-Mold Consolidation)**: Weekly or monthly, an AI-assisted offline review checks orphan Sub-SOPs (`0` incoming Master edges), dormant branches, `trails.log` compaction (`> 150` entries → `archive/trails-YYYY.log`, preserving active `x` vetoes), and `Field Notes` folding (`> 12` entries), applying graph updates only after `human_signoff` and `sop-md validate-graph`.
+
 ---
 
 ## 3. Quick Start & AI-Assisted Setup
