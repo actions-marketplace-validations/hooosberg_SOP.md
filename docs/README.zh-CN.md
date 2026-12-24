@@ -146,9 +146,9 @@ python3 -m unittest discover -s tests -v
       <a href="https://github.com/hooosberg/tedcub">
         <img src="https://raw.githubusercontent.com/hooosberg/tedcub/main/docs/assets/tedcub-icon.png" alt="Tedcub 图标" width="68" height="68" />
       </a><br />
-      <strong><a href="https://github.com/hooosberg/tedcub">Tedcub</a></strong> · <a href="https://tedcub.hooosberg.com/zh?utm_source=sop_md&utm_medium=readme">官网</a><br />
-      <sub>开源本地优先桌面聊天操作系统（MIT）</sub><br /><br />
-      <sub><code>SOP.md</code> 旗舰桌面参考实例：稀疏工作流激活、<code>trails.log</code> 避坑路由、无损分段长期记忆与按房权限闸门。</sub>
+      <strong><a href="https://github.com/hooosberg/tedcub">Tedcub</a></strong> · <a href="https://tedcub.hooosberg.com/zh?utm_source=sop_md&utm_medium=readme">官网</a> · <a href="https://github.com/hooosberg/tedcub/discussions">社区讨论</a><br />
+      <sub>免费开源桌面端（macOS &amp; Windows · MIT）</sub><br /><br />
+      <sub>不想手配命令行？官方开箱内置 <code>SOP.md</code> 的本地多搭档桌面台：可视化 SOP 图谱、<code>trails.log</code> 避坑路由、88.4% KV 缓存长记忆与社区 SOP 配方共享。</sub>
     </td>
     <td width="34%" align="center" valign="top">
       <a href="https://github.com/hooosberg/tedcub-robot">

@@ -146,9 +146,9 @@ To test whether plain-text workflow contracts (`*.sop.md`) and append-only time-
       <a href="https://github.com/hooosberg/tedcub">
         <img src="https://raw.githubusercontent.com/hooosberg/tedcub/main/docs/assets/tedcub-icon.png" alt="Tedcub" width="68" height="68" />
       </a><br />
-      <strong><a href="https://github.com/hooosberg/tedcub">Tedcub</a></strong> · <a href="https://tedcub.hooosberg.com/?utm_source=sop_md&utm_medium=readme">Site</a><br />
-      <sub>Local-First Desktop Chat OS (MIT)</sub><br /><br />
-      <sub>Flagship desktop reference app of <code>SOP.md</code>: sparse workflow activation, <code>trails.log</code> pitfall routing, segmented long-term memory, and explicit human approval gates.</sub>
+      <strong><a href="https://github.com/hooosberg/tedcub">Tedcub</a></strong> · <a href="https://tedcub.hooosberg.com/?utm_source=sop_md&utm_medium=readme">Site</a> · <a href="https://github.com/hooosberg/tedcub/discussions">Discussions</a><br />
+      <sub>Free Local-First Desktop App (macOS &amp; Windows · MIT)</sub><br /><br />
+      <sub>Prefer a GUI over raw CLI plumbing? Official desktop reference app with <code>SOP.md</code> built in: visual SOP graph, <code>trails.log</code> routing, 88.4% KV-cache memory, and community workflow recipes.</sub>
     </td>
     <td width="34%" align="center" valign="top">
       <a href="https://github.com/hooosberg/tedcub-robot">
